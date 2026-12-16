@@ -1,114 +1,814 @@
 {
-  "frontier_definition": "real-world systems, success_rate >= 50%",
-  "overall": {
-    "growth_rate_per_year": 0.5594977070561233,
-    "intercept": 1.2502682459243784,
-    "doubling_time_months": 14.866488390961337,
-    "doubling_time_years": 1.2388740325801113,
-    "r_squared": 0.9209950423777601,
-    "growth_rate_95ci": [
-      0.4476044925216117,
-      0.6864931114156404
-    ],
-    "doubling_time_95ci_months": [
-      12.11631410192449,
-      18.58284781696586
-    ],
-    "n_points": 11
-  },
-  "by_category": {
-    "tabletop": {
-      "growth_rate_per_year": 0.5146844433874553,
-      "intercept": 1.4330784522911324,
-      "doubling_time_months": 16.160904557314772,
-      "doubling_time_years": 1.3467420464428976,
-      "r_squared": 0.9067700267844626,
-      "growth_rate_95ci": [
-        0.40180186433129284,
-        0.6735735669696941
-      ],
-      "doubling_time_95ci_months": [
-        12.348712263368231,
-        20.701163695599966
-      ],
-      "n_points": 8
+  "generated_on": "2026-12-16",
+  "dataset": {
+    "rows": 49,
+    "sources": 39,
+    "first": "2016-03-07",
+    "last": "2026-12-16",
+    "source_check": {
+      "checked_2026-12": 44,
+      "rate_unconfirmed": 5
     },
-    "mobile_manipulation": {
-      "growth_rate_per_year": 0.44356549409201623,
-      "intercept": 3.30793333609041,
-      "doubling_time_months": 18.752058664405148,
-      "doubling_time_years": 1.5626715553670956,
-      "r_squared": 0.5345383133684714,
-      "growth_rate_95ci": [
-        -1.0425718643802274e-15,
-        13.025094732454042
-      ],
-      "doubling_time_95ci_months": [
-        0.6385954449908406,
-        Infinity
-      ],
-      "n_points": 4
+    "trials_not_stated": 3,
+    "success_type": {
+      "binary": 41,
+      "rubric_progress": 8
     }
   },
-  "sim_sensitivity": {
-    "real_only": {
-      "growth_rate_per_year": 0.5594977070561233,
-      "intercept": 1.2502682459243784,
-      "doubling_time_months": 14.866488390961337,
-      "doubling_time_years": 1.2388740325801113,
-      "r_squared": 0.9209950423777601,
-      "growth_rate_95ci": [
-        0.4476044925216117,
-        0.6864931114156404
-      ],
-      "doubling_time_95ci_months": [
-        12.11631410192449,
-        18.58284781696586
-      ],
-      "n_points": 11,
-      "frontier_systems": [
-        "Levine et al. Grasping",
-        "Dex-Net 2.0/4.0",
-        "QT-Opt",
-        "OpenAI Dactyl - Block",
-        "Form2Fit",
-        "SayCan",
-        "Inner Monologue",
-        "Code as Policies",
-        "ALOHA Unleashed - Hang Shirt",
-        "\u03c00 (laundry folding)",
-        "\u03c00.5 (bedroom cleanup)"
+  "suite_trend": {
+    "models": [
+      {
+        "model": "π0.5",
+        "date": "2025-04-22",
+        "horizon_seconds": 8,
+        "label": "8s"
+      },
+      {
+        "model": "π0.7",
+        "date": "2026-04-16",
+        "horizon_seconds": 39,
+        "label": "39s"
+      },
+      {
+        "model": "π1",
+        "date": "2026-12-16",
+        "horizon_seconds": 413,
+        "label": "6m53s"
+      }
+    ],
+    "fit": {
+      "doubling_months": 3.568572871424167,
+      "r_squared": 0.9512002871494819,
+      "n": 3,
+      "slope_per_year": 2.3308382556301397,
+      "intercept": -22.144098413703226
+    },
+    "slope_95ci_per_year": [
+      -4.377278813733173,
+      9.038955324993445
+    ],
+    "endpoints_doubling_months": 3.4817390788534404,
+    "pairwise_doubling_months": {
+      "π0.5 -> π0.7": 5.160868880593316,
+      "π0.7 -> π1": 2.354589997564804
+    },
+    "if_first_point_7_5s": 3.5067684246843696,
+    "if_first_point_4s": 3.0006004405513234,
+    "throughput_doubling_months": 6.246005237704861,
+    "ratios": {
+      "pi1_over_pi0.7": 10.58974358974359,
+      "pi1_over_astra": 12.90625,
+      "pi1_over_fable": 20.65
+    }
+  },
+  "literature_curve": {
+    "paper": "BEHAVIOR Robot Suite (WB-VIMA)",
+    "intercept": 10.531226679399307,
+    "slope": -2.1163694977846275,
+    "horizon_50_seconds": 144.9054265386857,
+    "horizon_50_label": "2m25s",
+    "trial_bootstrap_95": [
+      115.34521674936526,
+      219.82865127463492
+    ],
+    "share_without_crossing": 0.0,
+    "horizon_80_seconds": 75.26740086648012,
+    "shortest_task_seconds": 60.0,
+    "longest_task_seconds": 210.0,
+    "tasks": [
+      {
+        "task": "PutItemsOntoShelves",
+        "seconds": 60.0,
+        "successes": 14,
+        "trials": 15,
+        "progress_low": 0.9333333333333333,
+        "progress_high": 0.9666666666666667,
+        "human_teleop_success_pct": 89
+      },
+      {
+        "task": "CleanToilet",
+        "seconds": 120.0,
+        "successes": 8,
+        "trials": 15,
+        "progress_low": 0.7977777777777778,
+        "progress_high": 0.9222222222222222,
+        "human_teleop_success_pct": 61
+      },
+      {
+        "task": "LayClothesOut",
+        "seconds": 120.0,
+        "successes": 8,
+        "trials": 15,
+        "progress_low": 0.6777333333333333,
+        "progress_high": 0.8,
+        "human_teleop_success_pct": 50
+      },
+      {
+        "task": "TakeTrashOutside",
+        "seconds": 130.0,
+        "successes": 8,
+        "trials": 15,
+        "progress_low": 0.7235555555555556,
+        "progress_high": 0.8833333333333334,
+        "human_teleop_success_pct": 76
+      },
+      {
+        "task": "CleanHouseAfterParty",
+        "seconds": 210.0,
+        "successes": 6,
+        "trials": 15,
+        "progress_low": 0.6260365432098766,
+        "progress_high": 0.8666666666666667,
+        "human_teleop_success_pct": 68
+      }
+    ],
+    "lowest_possible_progress": 0.6260365432098766
+  },
+  "second_curve": {
+    "paper": "Implicit BC",
+    "horizon_50_seconds": 43.97488627569702,
+    "horizon_50_label": "44s",
+    "trial_bootstrap_95": [
+      37.22885016779198,
+      59.522580713910486
+    ],
+    "share_without_crossing": 0.0,
+    "tasks": [
+      {
+        "task": "Multimodal",
+        "seconds": 19.0,
+        "score_pct": 88.33333333333333
+      },
+      {
+        "task": "PushRedThenGreen",
+        "seconds": 19.1,
+        "score_pct": 85.0
+      },
+      {
+        "task": "InsertBlue",
+        "seconds": 22.1,
+        "score_pct": 83.33333333333333
+      },
+      {
+        "task": "SortBlueFromYellow",
+        "seconds": 45.2,
+        "score_pct": 48.333333333333336
+      }
+    ]
+  },
+  "reported_frontier": {
+    "doubling_months": 22.978431475414077,
+    "r_squared": 0.8853942824164786,
+    "n": 10,
+    "slope_per_year": 0.36198145968400813,
+    "intercept": 0.7944255798216231,
+    "systems": [
+      {
+        "system": "Levine et al. Grasping",
+        "date": "2016-03-07",
+        "seconds": 4.0,
+        "success": 80,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "Dex-Net 2.0",
+        "date": "2017-03-27",
+        "seconds": 4.0,
+        "success": 93,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "QT-Opt",
+        "date": "2018-06-27",
+        "seconds": 4.0,
+        "success": 96,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "OpenAI Dactyl - Block",
+        "date": "2018-07-30",
+        "seconds": 10.0,
+        "success": 100,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "Form2Fit",
+        "date": "2019-10-30",
+        "seconds": 30.0,
+        "success": 76,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "RT-1 (kitchen tasks with SayCan)",
+        "date": "2022-12-13",
+        "seconds": 30.0,
+        "success": 67,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "FurnitureBench",
+        "date": "2023-05-22",
+        "seconds": 37.0,
+        "success": 60,
+        "clock": "teleop_measured"
+      },
+      {
+        "system": "Mobile ALOHA",
+        "date": "2024-01-04",
+        "seconds": 45.0,
+        "success": 95,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "UMI - Dish Washing",
+        "date": "2024-02-15",
+        "seconds": 60.0,
+        "success": 70,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "BEHAVIOR Robot Suite - Take Trash Outside",
+        "date": "2025-03-07",
+        "seconds": 130.0,
+        "success": 53,
+        "clock": "teleop_measured"
+      }
+    ],
+    "n_estimated": 8,
+    "leave_one_out_range": [
+      22.21655512388944,
+      24.5641261407934
+    ],
+    "leave_one_out": {
+      "Levine et al. Grasping": 22.21655512388944,
+      "Dex-Net 2.0": 23.71079977009433,
+      "QT-Opt": 24.37974108672833,
+      "OpenAI Dactyl - Block": 22.58111775161082,
+      "Form2Fit": 22.25831307880587,
+      "RT-1 (kitchen tasks with SayCan)": 22.582820002816938,
+      "FurnitureBench": 22.576699473916936,
+      "Mobile ALOHA": 22.385160593030022,
+      "UMI - Dish Washing": 22.972616827265057,
+      "BEHAVIOR Robot Suite - Take Trash Outside": 24.5641261407934
+    },
+    "strict": {
+      "doubling_months": 25.705236917069065,
+      "r_squared": 0.9038161058017178,
+      "n": 7,
+      "slope_per_year": 0.3235825522073322,
+      "intercept": 1.2135454133838341
+    },
+    "hand_estimates_x2": 24.881667193729918,
+    "hand_estimates_x3": 24.195946841692688,
+    "hand_estimates_half": 17.035201502548976,
+    "kitchen_at_90s": {
+      "doubling_months": 18.54998953460532,
+      "r_squared": 0.9031413962354199,
+      "n": 7,
+      "slope_per_year": 0.44839735090968164,
+      "intercept": 0.6057805341058449
+    },
+    "kitchen_at_60s": {
+      "doubling_months": 20.510406819603205,
+      "r_squared": 0.9070151911376062,
+      "n": 8,
+      "slope_per_year": 0.40553881938458103,
+      "intercept": 0.7078165383033149
+    },
+    "furniturebench_at_75s": {
+      "doubling_months": 20.515314878382227,
+      "r_squared": 0.8880582156146731,
+      "n": 8,
+      "slope_per_year": 0.40544179877463604,
+      "intercept": 0.6869071997024037
+    },
+    "without_derived_rates": {
+      "doubling_months": 22.172230165012806,
+      "r_squared": 0.9129743473963592,
+      "n": 10,
+      "slope_per_year": 0.3751434161027499,
+      "intercept": 0.5637852679281972
+    },
+    "at_70": {
+      "doubling_months": 24.871706142051806,
+      "r_squared": 0.8680452800371945,
+      "n": 8,
+      "slope_per_year": 0.334426843064702,
+      "intercept": 0.909156601293467,
+      "systems": [
+        {
+          "system": "Levine et al. Grasping",
+          "date": "2016-03-07",
+          "seconds": 4.0,
+          "success": 80,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "Dex-Net 2.0",
+          "date": "2017-03-27",
+          "seconds": 4.0,
+          "success": 93,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "QT-Opt",
+          "date": "2018-06-27",
+          "seconds": 4.0,
+          "success": 96,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "OpenAI Dactyl - Block",
+          "date": "2018-07-30",
+          "seconds": 10.0,
+          "success": 100,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "Form2Fit",
+          "date": "2019-10-30",
+          "seconds": 30.0,
+          "success": 76,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "Mobile ALOHA",
+          "date": "2024-01-04",
+          "seconds": 45.0,
+          "success": 95,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "UMI - Dish Washing",
+          "date": "2024-02-15",
+          "seconds": 60.0,
+          "success": 70,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "BEHAVIOR Robot Suite - Put Items onto Shelves",
+          "date": "2025-03-07",
+          "seconds": 60.0,
+          "success": 93,
+          "clock": "teleop_measured"
+        }
       ]
     },
-    "sim_and_real": {
-      "growth_rate_per_year": 0.5594977070561233,
-      "intercept": 1.2502682459243784,
-      "doubling_time_months": 14.866488390961337,
-      "doubling_time_years": 1.2388740325801113,
-      "r_squared": 0.9209950423777601,
-      "growth_rate_95ci": [
-        0.4476044925216117,
-        0.6864931114156404
+    "at_80": {
+      "doubling_months": 25.725947029144745,
+      "r_squared": 0.9093541661642757,
+      "n": 8,
+      "slope_per_year": 0.3233220591372673,
+      "intercept": 0.7476871428309653,
+      "systems": [
+        {
+          "system": "Levine et al. Grasping",
+          "date": "2016-03-07",
+          "seconds": 4.0,
+          "success": 80,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "Dex-Net 2.0",
+          "date": "2017-03-27",
+          "seconds": 4.0,
+          "success": 93,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "QT-Opt",
+          "date": "2018-06-27",
+          "seconds": 4.0,
+          "success": 96,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "OpenAI Dactyl - Block",
+          "date": "2018-07-30",
+          "seconds": 10.0,
+          "success": 100,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "MT-Opt",
+          "date": "2021-04-16",
+          "seconds": 10.0,
+          "success": 89,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "Implicit Behavioral Cloning",
+          "date": "2021-09-01",
+          "seconds": 22.1,
+          "success": 83,
+          "clock": "teleop_measured"
+        },
+        {
+          "system": "Mobile ALOHA",
+          "date": "2024-01-04",
+          "seconds": 45.0,
+          "success": 95,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "BEHAVIOR Robot Suite - Put Items onto Shelves",
+          "date": "2025-03-07",
+          "seconds": 60.0,
+          "success": 93,
+          "clock": "teleop_measured"
+        }
+      ]
+    },
+    "all_eligible_rows": {
+      "doubling_months": 33.60879337621298,
+      "r_squared": 0.34846859035370636,
+      "n": 29,
+      "slope_per_year": 0.24748779504254206,
+      "intercept": 0.9227401347445927
+    }
+  },
+  "clock_check": {
+    "doubling_months": 16.81802538993555,
+    "r_squared": 0.8611952156638637,
+    "n": 13,
+    "slope_per_year": 0.49457448028928314,
+    "intercept": 0.24786348470245467,
+    "systems": [
+      {
+        "system": "Levine et al. Grasping",
+        "date": "2016-03-07",
+        "seconds": 4.0,
+        "success": 80,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "Dex-Net 2.0",
+        "date": "2017-03-27",
+        "seconds": 4.0,
+        "success": 93,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "QT-Opt",
+        "date": "2018-06-27",
+        "seconds": 4.0,
+        "success": 96,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "OpenAI Dactyl - Block",
+        "date": "2018-07-30",
+        "seconds": 10.0,
+        "success": 100,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "Form2Fit",
+        "date": "2019-10-30",
+        "seconds": 30.0,
+        "success": 76,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "RT-1 (kitchen tasks with SayCan)",
+        "date": "2022-12-13",
+        "seconds": 30.0,
+        "success": 67,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "FurnitureBench",
+        "date": "2023-05-22",
+        "seconds": 37.0,
+        "success": 60,
+        "clock": "teleop_measured"
+      },
+      {
+        "system": "Mobile ALOHA",
+        "date": "2024-01-04",
+        "seconds": 45.0,
+        "success": 95,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "UMI - Dish Washing",
+        "date": "2024-02-15",
+        "seconds": 60.0,
+        "success": 70,
+        "clock": "person_estimate"
+      },
+      {
+        "system": "ALOHA Unleashed - Hang Shirt",
+        "date": "2024-10-17",
+        "seconds": 120.0,
+        "success": 70,
+        "clock": "deadline"
+      },
+      {
+        "system": "π0 (laundry folding)",
+        "date": "2024-10-31",
+        "seconds": 300.0,
+        "success": 70,
+        "clock": "deadline"
+      },
+      {
+        "system": "π*0.6 (diverse laundry)",
+        "date": "2025-11-17",
+        "seconds": 500.0,
+        "success": 75,
+        "clock": "deadline"
+      },
+      {
+        "system": "π1 (putting away laundry)",
+        "date": "2026-12-16",
+        "seconds": 1560.0,
+        "success": 61,
+        "clock": "robot_runtime"
+      }
+    ],
+    "through_2025": {
+      "doubling_months": 18.693908734287618,
+      "r_squared": 0.8579239617035705,
+      "n": 12,
+      "slope_per_year": 0.44494526452155136,
+      "intercept": 0.4805555059721911,
+      "systems": [
+        {
+          "system": "Levine et al. Grasping",
+          "date": "2016-03-07",
+          "seconds": 4.0,
+          "success": 80,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "Dex-Net 2.0",
+          "date": "2017-03-27",
+          "seconds": 4.0,
+          "success": 93,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "QT-Opt",
+          "date": "2018-06-27",
+          "seconds": 4.0,
+          "success": 96,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "OpenAI Dactyl - Block",
+          "date": "2018-07-30",
+          "seconds": 10.0,
+          "success": 100,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "Form2Fit",
+          "date": "2019-10-30",
+          "seconds": 30.0,
+          "success": 76,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "RT-1 (kitchen tasks with SayCan)",
+          "date": "2022-12-13",
+          "seconds": 30.0,
+          "success": 67,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "FurnitureBench",
+          "date": "2023-05-22",
+          "seconds": 37.0,
+          "success": 60,
+          "clock": "teleop_measured"
+        },
+        {
+          "system": "Mobile ALOHA",
+          "date": "2024-01-04",
+          "seconds": 45.0,
+          "success": 95,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "UMI - Dish Washing",
+          "date": "2024-02-15",
+          "seconds": 60.0,
+          "success": 70,
+          "clock": "person_estimate"
+        },
+        {
+          "system": "ALOHA Unleashed - Hang Shirt",
+          "date": "2024-10-17",
+          "seconds": 120.0,
+          "success": 70,
+          "clock": "deadline"
+        },
+        {
+          "system": "π0 (laundry folding)",
+          "date": "2024-10-31",
+          "seconds": 300.0,
+          "success": 70,
+          "clock": "deadline"
+        },
+        {
+          "system": "π*0.6 (diverse laundry)",
+          "date": "2025-11-17",
+          "seconds": 500.0,
+          "success": 75,
+          "clock": "deadline"
+        }
+      ]
+    },
+    "rows_by_clock": {
+      "person_estimate": 23,
+      "teleop_measured": 11,
+      "deadline": 7,
+      "unstated": 4,
+      "robot_runtime": 3,
+      "person_measured": 1
+    },
+    "rows_over_130s": [
+      {
+        "system": "π0 (laundry folding)",
+        "seconds": 300.0,
+        "clock": "deadline"
+      },
+      {
+        "system": "π0.5 (in-home cleanup)",
+        "seconds": 210.0,
+        "clock": "unstated"
+      },
+      {
+        "system": "π*0.6 (single-shirt fold)",
+        "seconds": 200.0,
+        "clock": "deadline"
+      },
+      {
+        "system": "π*0.6 (espresso)",
+        "seconds": 200.0,
+        "clock": "deadline"
+      },
+      {
+        "system": "π*0.6 (diverse laundry)",
+        "seconds": 500.0,
+        "clock": "deadline"
+      },
+      {
+        "system": "π1 (putting away laundry)",
+        "seconds": 1560.0,
+        "clock": "robot_runtime"
+      }
+    ]
+  },
+  "yardstick_gap": {
+    "π0.5": {
+      "reported_seconds": [
+        120,
+        300
       ],
-      "doubling_time_95ci_months": [
-        12.11631410192449,
-        18.58284781696586
+      "reported_clock": "unstated",
+      "horizon_seconds": 8.0,
+      "ratio": [
+        15.0,
+        37.5
+      ]
+    },
+    "π1": {
+      "reported_seconds": [
+        1560
       ],
-      "n_points": 11,
-      "frontier_systems": [
-        "Levine et al. Grasping",
-        "Dex-Net 2.0/4.0",
-        "QT-Opt",
-        "OpenAI Dactyl - Block",
-        "Form2Fit",
-        "SayCan",
-        "Inner Monologue",
-        "Code as Policies",
-        "ALOHA Unleashed - Hang Shirt",
-        "\u03c00 (laundry folding)",
-        "\u03c00.5 (bedroom cleanup)"
+      "reported_clock": "robot_runtime",
+      "horizon_seconds": 413.0,
+      "ratio": [
+        3.777239709443099
       ]
     }
   },
-  "generated_at": "2026-05-05T14:29:56.609014"
+  "curve_audit": {
+    "aloha_unleashed": {
+      "tasks": 11,
+      "clocks": [
+        "deadline"
+      ],
+      "distinct_durations": 2,
+      "span": 1.5,
+      "crosses_50": true,
+      "spearman": -0.050814954731979695,
+      "usable": false
+    },
+    "mobile_aloha": {
+      "tasks": 7,
+      "clocks": [
+        "person_estimate",
+        "unstated"
+      ],
+      "distinct_durations": 6,
+      "span": 3.409090909090909,
+      "crosses_50": true,
+      "spearman": -0.20373864130857494,
+      "usable": false
+    },
+    "gemini_robotics": {
+      "tasks": 6,
+      "clocks": [
+        "person_estimate",
+        "unstated"
+      ],
+      "distinct_durations": 4,
+      "span": 6.0,
+      "crosses_50": true,
+      "spearman": -0.11941628680530643,
+      "usable": false
+    },
+    "pistar0_6": {
+      "tasks": 5,
+      "clocks": [
+        "deadline"
+      ],
+      "distinct_durations": 3,
+      "span": 3.0,
+      "crosses_50": false,
+      "spearman": -0.6308932681440449,
+      "usable": false
+    },
+    "behavior_robot_suite": {
+      "tasks": 5,
+      "clocks": [
+        "teleop_measured"
+      ],
+      "distinct_durations": 4,
+      "span": 3.5,
+      "crosses_50": true,
+      "spearman": -0.9176629354822471,
+      "usable": true
+    },
+    "implicit_bc": {
+      "tasks": 4,
+      "clocks": [
+        "teleop_measured"
+      ],
+      "distinct_durations": 4,
+      "span": 2.378947368421053,
+      "crosses_50": true,
+      "spearman": -1.0,
+      "usable": true
+    }
+  },
+  "june_2026_frontier": [
+    {
+      "system": "Levine et al. Grasping",
+      "seconds": 4,
+      "outcome": "kept"
+    },
+    {
+      "system": "Dex-Net 2.0",
+      "seconds": 4,
+      "outcome": "kept"
+    },
+    {
+      "system": "QT-Opt",
+      "seconds": 4,
+      "outcome": "kept"
+    },
+    {
+      "system": "OpenAI Dactyl - Block",
+      "seconds": 10,
+      "outcome": "kept, rate corrected"
+    },
+    {
+      "system": "Form2Fit",
+      "seconds": 30,
+      "outcome": "kept, rate corrected"
+    },
+    {
+      "system": "SayCan",
+      "seconds": 90,
+      "outcome": "removed: 47% execution, below 50%"
+    },
+    {
+      "system": "Inner Monologue",
+      "seconds": 90,
+      "outcome": "removed: rate averages mostly single-step tasks"
+    },
+    {
+      "system": "Code as Policies",
+      "seconds": 120,
+      "outcome": "removed: simulation only"
+    },
+    {
+      "system": "ALOHA Unleashed - Hang Shirt",
+      "seconds": 120,
+      "outcome": "removed: duration is a timeout"
+    },
+    {
+      "system": "π0 (laundry folding)",
+      "seconds": 300,
+      "outcome": "removed: duration is an episode cap"
+    },
+    {
+      "system": "π0.5 (bedroom cleanup)",
+      "seconds": 720,
+      "outcome": "removed: duration not tied to a scored task"
+    }
+  ]
 }

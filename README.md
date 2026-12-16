@@ -1,50 +1,66 @@
 # Robot Manipulation Task Horizon
 
-**A METR-style analysis of how the longest task robotic manipulation systems can reliably complete has grown over time.**
+**How long a task can a robot do, and how fast is that changing?**
 
-![Main Horizon Plot](figures/main_horizon_plot.png)
+![Reported frontier and measured horizon over time](figures/main_horizon_plot.png)
 
 ## Overview
 
-Inspired by [METR's task horizon analysis](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/) for LLM agents, this project tracks the **longest manipulation task** that a robot can complete at ≥50% success rate, measured in human-equivalent time, from 2016 to 2025.
+This project tracks two different quantities and keeps them apart:
 
-Key findings:
-- The real-world manipulation task horizon is **doubling every ~14.9 months** (R²=0.92, N=11)
-- This is ~2.1x slower than METR's LLM agent findings (~7 months), closer to self-driving (~20 months)
-- The ≥50% frontier was carried by short tabletop tasks (Form2Fit kit assembly, 30s, 2019) through to SayCan-class multi-step kitchen tasks (90s+, 2022) before foundation-model VLAs pushed it past 5-minute household tasks in 2024–2025
-- The field went from 5-second grasps (2016) to 10-minute household tasks (2025)
-- Many viral robot demos (e.g., autonomous cooking) were actually teleoperated — rigorous success rate tracking matters
+- **Physical task horizon.** Run one system on many tasks of different length, plot how well it does against how long a person takes, and find where the curve crosses 50%. This is [METR's method](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/) for language-model agents, applied to robots by [Physical Intelligence](https://www.pi.website/blog/pi1) with π1.
+- **Reported frontier.** The longest single task any paper in our dataset reports at 50% or better. It describes the published record. It is not any robot's horizon.
+
+Findings (December 2026):
+
+- On Physical Intelligence's shared suite, the horizon went from 8 s (π0.5) to 39 s (π0.7) to 6m53s (π1), doubling every **3.6 months**. That is three models from one lab on its own suite, with no published intervals.
+- The reported frontier, in human time, doubled about every **23 months** (R² 0.89, N=10; 17–26 across our checks) and reached 130 s in 2025. Eight of the ten durations are our estimates. One of them, RT-1's kitchen tasks, matters most: at our earlier guess of 90 s instead of 30 s the figure is 18.5 months.
+- Every passing result in our data longer than 130 s is a time limit, a robot run time, or an undefined duration. Mixing those in makes the record look 12 times longer.
+- Two of the six multi-task papers we transcribed support a success-vs-duration curve. BEHAVIOR Robot Suite gives a 50% horizon of 2m25s on tasks it was trained for. Implicit Behavioral Cloning gives about 44 s, resting mostly on one task.
+
+An earlier version reported a 15.2-month doubling time and a 12-minute frontier. See the top two entries of `research_log.md` for what was wrong.
 
 ## Structure
 
 ```
 data/
-  manipulation_horizons.csv   # 47 systems with success rates, human times, sources
-  analysis_results.json       # Computed doubling times and fit statistics
+  manipulation_horizons.csv    # 49 results from 39 sources (generated; edit rebuild_dataset.py)
+  per_task_evaluations.csv     # task-by-task results for six multi-task papers
+  physical_task_horizons.csv   # horizons published with π1
+  analysis_results.json        # calculated numbers quoted in the blog post (generated)
 scripts/
-  plot_horizons.py            # Generate all visualizations
-  analyze.py                  # Exponential fitting and statistical analysis
-draft/
-  blog_post.md                # Full blog post draft
+  horizon_core.py              # shared definitions: clocks, frontier rule, fits
+  rebuild_dataset.py           # authoritative dataset source with per-row provenance
+  analyze.py                   # all statistics and robustness checks
+  plot_horizons.py             # the three figures
 figures/
-  main_horizon_plot.png       # Main frontier plot
-  robot_vs_llm_comparison.png # Comparison with METR LLM data
-  category_comparison.png     # Tabletop vs mobile manipulation
-  sensitivity_thresholds.png  # Sensitivity to success threshold
-research_plan.md              # Detailed research methodology
+  horizon_curve.png            # success vs duration for BEHAVIOR Robot Suite
+  main_horizon_plot.png/.svg   # measured horizon and reported frontier over time
+  frontier_by_clock.png        # what mixing clocks does to the frontier
+  archive/                     # superseded figures
+draft/blog_post.md             # the blog post
+inclusion_criteria.md          # what gets into the dataset and onto the frontier
+research_log.md                # decisions and corrections, newest first
+research_plan.md               # the original plan, kept for history
+archive/                       # superseded scripts and analyses
+v2/                            # separate pre-registered restart; does not use these numbers
 ```
+
+Two columns matter most when reading the dataset. `duration_clock` says what a duration measures. `source_check` says whether the paper's text confirms the row's success rate. Every source was re-read in December 2026, by Claude and not yet by a person: 44 rows are `checked_2026-12` and 5 are `rate_unconfirmed`.
 
 ## Usage
 
 ```bash
 pip install matplotlib numpy pandas scipy
-python scripts/plot_horizons.py    # Generate plots
-python scripts/analyze.py          # Run analysis
+python scripts/rebuild_dataset.py   # write the dataset
+python scripts/analyze.py           # write analysis_results.json
+python scripts/plot_horizons.py     # write the figures
 ```
 
 ## Contributing
 
-If you know of a robotic manipulation system we missed, or have better data for an existing entry, please open an issue or PR. We especially welcome:
-- Published human completion times for tasks in the dataset
-- Success rates from controlled evaluations (vs. demos)
-- Systems from 2020–2023 that pushed the frontier on multi-step manipulation
+If you know of a result we missed, or have better data for an existing entry, please open an issue or PR. Most useful:
+
+- Measured human times, by hand or by teleoperation, for tasks we estimated
+- Papers that report many tasks of different length under one system
+- Results from 2026, which we have not searched beyond π1

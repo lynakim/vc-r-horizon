@@ -4,6 +4,170 @@
 
 ---
 
+## Entry — Remaining 25 rows re-checked; Inner Monologue point invalid; reported frontier 18.3 → 23.0 mo (2026-12-16)
+
+**Trigger:** The entry below left 25 rows unchecked, and only abstracts read for three more. All were read against the papers' text. Dates and titles of every arXiv source were also compared with arXiv's own records.
+
+**Who checked:** Claude, with five subagents reading the papers. Claude re-read the passages that change a frontier point (RT-1, Inner Monologue, FurnitureBench) and several others (the three grasping papers, Implicit BC, Diffusion Policy, Figure 02, RL-100's dates). No person has repeated any of it.
+
+**Correction to the entry below.** It kept Inner Monologue on the frontier at 90 s, 60%, and marked it fully checked. That was wrong. The 60.4% averages eight instructions, mostly single steps ("pick up a soda"), and the 120 evaluations are shared by three methods. Pairing it with 90 s breaks criterion 4. The multi-step family scores 75% with no stated trial count, so the row is now ineligible.
+
+**What replaced it.** RT-1 ran SayCan's 15 long-horizon kitchen instructions at 67% execution in each of two real kitchens. The paper gives no duration.
+
+**Judgment call: 30 s, not 90 s, for those kitchen tasks.** Ninety seconds was our guess from May. RT-1 says people did its single-step instructions in 2–4 s (Sec 5.1), that kitchen steps are of comparable scope (Sec 6.1), and that requests average 9.6 steps (App D.3), so 19–38 s. Walking between counters could push it higher. This choice moves the headline more than any other:
+
+| Kitchen tasks at | Frontier doubling | N |
+|---|---|---|
+| 30 s (used) | 23.0 mo | 10 |
+| 60 s | 20.5 mo | 8 |
+| 90 s (old guess) | 18.5 mo | 7 |
+
+Lowering it also lets FurnitureBench (37 s), Mobile ALOHA (45 s) and UMI (60 s) onto the frontier. A timed run of the 15 instructions would settle it.
+
+**Results**
+
+| Quantity | Before | After |
+|---|---|---|
+| Reported frontier, human clocks | 18.3 mo, R² 0.89, N=7 | 23.0 mo, R² 0.89, N=10 |
+| Leave-one-out | 15.1–19.6 | 22.2–24.6 |
+| Strict (no ties) | 20.5 | 25.7 |
+| Estimates ×2 / ÷2 | 15.1 / 16.0 | 24.9 / 17.0 |
+| ≥70% / ≥80% | 24.6 / 25.4 | 24.9 / 25.7 |
+| Without the two derived rates | n/a | 22.2 |
+| FurnitureBench at 75 s | n/a | 20.5 |
+| All clocks mixed | 15.3 mo | 16.8 mo |
+| BEHAVIOR horizon; π suite | 145 s; 3.6 mo | unchanged |
+
+**Rates, trial counts and durations corrected**
+
+| Row | Was | Now |
+|---|---|---|
+| Levine, QT-Opt | N = training grasps | 80%, N=100; 96%, N=714 |
+| Dex-Net 2.0 | N=40 | N=80 |
+| TossingBot | 85%, N=10,000 | 74% derived, N=1,000. 85% was throws given a grasp |
+| Implicit BC | 87%, N=50, 15 s, Franka | 83%, N=60, 22.1 s teleop, xArm6 |
+| RGB-Stacking | N=200 | N=1,000; two objects stacked, not three |
+| BC-Z | 44%, 8 s | 38%, 11.5 s teleop. 44% dropped the tasks that scored zero |
+| RT-1 single-step | 8 s, N=3,000 | 3 s measured, N=208 |
+| RT-2 | 8 s, N=6,000 | 3 s, N=280 |
+| RT-X | 70%, N=1,000 | 73%, N not stated |
+| Diffusion Policy | 88%, N=50, 45 s | 95%, N=20, 20.3 s teleop |
+| ACT | 14 s | 11 s, midpoint of 8–14 s |
+| TidyBot | N=20, wrong paper linked | N=240, arXiv 2305.05658 |
+| FurnitureBench | 15%, N=50, 900 s | ≥60% derived, N=10, 37 s teleop |
+| Octo | 55%, N=100 | 72%, N=110 |
+| OpenVLA | 65%, N=100, binary | 71%, N=170, partial credit |
+| HIL-SERL | 14 s | 13.6 s. This and the 16.1 s baseline are robot times, so the earlier note calling the row "genuinely measured" human time was wrong |
+| BiDex | Lift Pot 75%, 12 s | Stack Cups 70%, 15.5 s teleop |
+| RL-100 | Oct 2025 | Mar 2026. Box folding first appears in arXiv v4 |
+
+**Removed:** Figure 02 at BMW. Its >99% is a target and its 84 s a requirement; the page has no measured rate.
+
+**Rates still unconfirmed (5, flagged `rate_unconfirmed`):** π0, π0.5, π\*0.6 diverse laundry and TRI LBM are our readings of charts. GO-1's 66% is one of five scores the text doesn't label. None is on the human-time frontier.
+
+**Schema:** `num_trials` is blank when not stated. `duration_clock` gains `person_measured`. `source_check` is now `checked_2026-12` or `rate_unconfirmed`. Dates follow arXiv v1 to the day, unless an announcement came first.
+
+**A second curve.** Implicit BC publishes teleoperation times for four real tasks. Its horizon is about 44 s (37–60 s, trial noise only), but three tasks take 19–22 s and two scores give partial credit, so it rests on one task. The claim below that BEHAVIOR is the only usable paper is superseded.
+
+**Scale of the problem:** across both December checks, 24 of June's 47 rows had a rate, trial count or duration changed and 2 were removed.
+
+---
+
+## Entry — Rebuilt around the physical task horizon; five of eleven frontier points removed (2026-12-16)
+
+**Trigger:** Physical Intelligence published π1 ([post](https://www.pi.website/blog/pi1), [paper](https://www.pi.website/download/pi1.pdf)), which measures a task horizon for robots: every model on the same 300+ unseen prompts, score plotted against human teleoperation time, horizon read off at 50%. That is a different quantity from the one this project had been calling a "horizon", which was the longest task any paper reported.
+
+**What changed in the approach**
+
+- The project now separates the **physical task horizon** (one system, many tasks, fitted curve) from the **reported frontier** (longest single published task). They are never fitted together.
+- Every duration now carries a `duration_clock`. Only human clocks (`person_estimate`, `teleop_measured`) can be on the frontier.
+- At most one frontier point per paper.
+
+**What happened to the June 2026 frontier**
+
+| Point | Was | Outcome |
+|---|---|---|
+| Levine, QT-Opt | 4 s | Kept. Levine's 80% is not in the abstract, so it is unconfirmed |
+| Dex-Net 2.0 | 4 s | Kept. The 93% is on eight *known* adversarial objects, not novel ones |
+| Dactyl block | 10 s, 80%, N=100 | Kept at 100%, N=10. All ten physical trials reached at least one rotation |
+| Form2Fit | 30 s, 94% | Kept at 76%. 94% was per-object placement; 76% is our product of the four per-object rates |
+| SayCan | 90 s, 50% | **Removed.** Long-horizon execution is 47% |
+| Inner Monologue | 90 s, 69% | Kept at 60% (60.4% over 120 real-kitchen evaluations). 69% not found |
+| Code as Policies | 120 s, 63% | **Removed from the dataset.** Quantitative results are simulation only; 63% not found |
+| ALOHA Unleashed | 120 s | **Removed.** 120 s is the evaluation timeout |
+| π0 laundry | 300 s | **Removed.** 300 s is the episode cap |
+| π0.5 | 720 s | **Removed, and duration changed to 210 s.** "10 to 15 minutes" is in the introduction and not tied to a scored task. Evaluated tasks last "about 2 to 5 minutes" |
+
+BEHAVIOR's take-trash-outside (130 s, 53%) joins the frontier.
+
+**Other corrections:** π0.6 renamed π\*0.6 and marked binary (it was tagged as rubric-scored). Its 200/500/600 s are success deadlines. Mobile ALOHA's 45 s elevator and 26 s wine-wiping times were labelled as published and are our estimates. Two BEHAVIOR tasks and π1's fine-tuned laundry result were added. Dataset: 47 → 49 rows, 40 sources.
+
+**Results** (`data/analysis_results.json`)
+
+| Quantity | Value |
+|---|---|
+| π0.5 → π0.7 → π1 horizon | 8 s → 39 s → 413 s; 3.6 mo doubling, N=3, 95% CI on growth includes zero |
+| BEHAVIOR Robot Suite, whole-task | 50% at 145 s (115–220 s, trial noise only); 80% at 75 s |
+| Reported frontier, human clocks | 18.3 mo, R² 0.89, N=7; leave-one-out 15.1–19.6; strict 20.5 |
+| Same, our estimates ×2 / ÷2 | 15.1 / 16.0 mo (at ×2, BEHAVIOR falls off the frontier) |
+| Same, ≥70% / ≥80% | 24.6 / 25.4 mo |
+| All clocks mixed | 15.3 mo, R² 0.95, N=10, ending at 1,560 s |
+
+**Claims retired from the blog**
+
+- "Doubling every 15.2 months" and "12-minute tasks".
+- "By binary completion the field is at ~3 minutes; the extension is carried by rubrics." π\*0.6 is binary at a 500 s deadline. The real problem was clocks.
+- "ALOHA Unleashed is the one paper that gives a clean per-paper fit." Its durations are timeouts with two distinct values. BEHAVIOR is the usable one.
+- The "two stalls" story, which leaned on SayCan and Code as Policies.
+- "Robots used to be ahead of LLMs", "2.5x slower than LLMs", and the METR overlay figure. They compared a frontier with a fitted horizon.
+- The subtask-count frontier and the fixed-band reliability trend. Both used the rows above.
+
+**Not re-checked:** 25 rows, marked `not_rechecked`. The December pass was done by Claude reading arXiv and Physical Intelligence text, with chart-only values left as earlier readings. No one has checked it by hand.
+
+**Definition note:** the π1 paper gives its horizon two ways. Section 4 says the duration at which there is a 50% chance of completing more than half the steps. Section 5.1 and the post say the duration at which fitted average progress is 50%. These need not be equal. We quote its numbers as published.
+
+**Superseded files:** `figures/archive/pre_pi1_2026-06/` and `archive/scripts/pre_pi1_2026-06/`.
+
+**v2 not touched.** Its protocol forbids drafting a narrative before Gate 9 and treats these numbers only as leads. π1 postdates its 2026-09-05 cutoff.
+
+---
+
+## Entry — Full pre-publication review: data bugs fixed, headline 14.9 → 15.2 mo, METR v1.1 adopted, robustness suite added (2026-06-10)
+
+**Trigger:** Paper-submission-style review of the whole project before publishing.
+
+**Data bugs found and fixed (all in `rebuild_dataset.py`):**
+
+1. **GR-1 row removed — bogus citation.** The row cited arXiv 2312.15496, which is a *statistics paper* (Chatterjee's correlation), and its 70%/60s/3-step numbers traced to no findable paper. Replaced with a verified iDP3 row (arXiv 2410.10803, Fourier GR1 humanoid; Tab. III: Pour 9/10, Pick&Place 9/10, Wipe 10/10, N=10/task; categorized fixed-base since the cart is pushed manually).
+2. **UMI dated a year late** (2025-02 → 2024-02-15; arXiv 2402.10329). UMI is now on the ≥70% frontier.
+3. **Dex-Net row renamed and re-dated** ("Dex-Net 2.0/4.0", 2018-01 → "Dex-Net 2.0", 2017-03-27): the cited result (93%, arXiv 1703.09312) is Dex-Net 2.0.
+4. Month-level date corrections vs arXiv v1: TossingBot, Inner Monologue, Diffusion Policy, ACT/ALOHA, FurnitureBench. Date policy (arXiv v1 / first announcement) now documented at the top of ROWS.
+5. **Latent frontier-filter bug:** `compute_frontier` in analyze.py / plot_horizons.py / analyze_doubling_time.py didn't enforce criterion 3 (N≥10) while rebuild_dataset.compute_is_frontier did. No row was affected today; filters now aligned.
+
+**Headline impact:** ≥50% real-world doubling 14.9 → **15.2 months** (R² 0.93, N=11, bootstrap CI 12.6–18.8). Frontier composition unchanged. Threshold scan on corrected data: ≥70% 17.6 (R² 0.85), ≥80% 21.2 (R² 0.93), ≥90% 19.9, ≥95% 15.4. Binary-only ≥50%: 18.5 (R² 0.90). The old "≥80–95% is the cleanest fit (R²≈0.95)" claim is retired — post gap-fill, ≥50% and ≥80% fit equally well (≈0.93).
+
+**METR comparison moved to Horizon v1.1.** The blog/figure now use METR's published per-model 50% horizons (`benchmark_results_1_1.yaml`, verified against source 2026-06-10, incl. Claude Mythos preview at ~17.4 hr) with their all-time doubling of 187.8 days ≈ 6.2 mo for the overlay line slope (intercept least-squares through the 26 points; line-only display per review decision). Ratio: 15.2/6.2 ≈ **2.5x slower** (was "2.1x vs ~7 mo").
+
+**New: `scripts/robustness_checks.py`** (results in blog "Robustness checks"):
+- **Timeout inflation** (the review's most important methodological finding): recent rows' human-equivalent times are mostly robot episode timeouts/runtimes, early rows are true human estimates; robots run 3–10x slower than humans, so the recent end is inflated. Dividing the nine timeout-derived rows by k gives 15.1 mo (k=1.5), 15.9 (k=2), 17.1 (k=3). Rate robust; current *level* is ~4–12 min depending on correction. Reported in blog Limitations + Robustness.
+- Strict no-ties frontier: 15.2 mo, R² 0.99, N=7. Leave-one-out: 14.2–16.1. defended_estimate ×2 / ÷2: 15.9 / 13.3. All-points (non-envelope) fit: 24.4 mo, R² 0.38 — envelope-selection caveat now stated explicitly.
+
+**Figures:** sensitivity plot rewritten (5 thresholds 50/70/80/90/95 + overlay; dead code that overwrote the overlay panel title removed; a 3-threshold minimal variant is generated alongside, final choice pending). Dead sim-plotting branches removed (no sim rows since May 2026). binary_vs_mixed title now computed from the data instead of hardcoded. Figure 5 (binary vs mixed) now embedded in the blog.
+
+**Blog consistency fixes:** row counts (43 → 47 rows / 40 sources), inclusion bar (three → five criteria), Limitations/Conclusion CI and N, ≥70% frontier description (also loses Inner Monologue; gains Diffusion Policy / Mobile ALOHA / UMI), ≥80% frontier path (stale pre-audit ACT/ALOHA 85%/120s point removed), Mobile ALOHA aside (longest ≥50% task is call-elevator 95%/45s, not cabinet ~90s), sim-row references rewritten as dataset-level exclusion.
+
+**New supplementary cuts (review session, `scripts/supplementary_cuts.py`), all added to the blog:**
+
+1. **Subtask-count frontier** — horizon measured in sequential steps instead of seconds, immune to human-time estimation: doubling ~30.3 mo (R² 0.86, N=9). Half the speed of the duration story; seconds-per-step grew ~4 → ~90 over the decade, which accounts for the difference.
+2. **Fixed-band reliability** — 60–130s band (11 rows, all binary): ~+9.2 pp/year, 50–69% (2022) → 93–100% (2025).
+3. **Robot→LLM crossover** — robots led METR's measured LLM horizons ~3x through 2020 (Dactyl 10s vs GPT-2 3s), parity at GPT-3.5-Instruct (Mar 2022, 36s vs Form2Fit 30s), GPT-4 decisively ahead (Mar 2023). Crossover marker added to Figure 2.
+
+Considered and not adopted: lab-concentration paragraph (8/11 frontier points Google-affiliated, 2 Physical Intelligence) — user declined.
+
+**Sensitivity figure decision:** ships with 50/70/80 panels + overlay (minimal version); ≥90/95 fits quoted in text. The 5-threshold variant is one parameter away (`plot_sensitivity(df, thresholds=(50,70,80,90,95))`).
+
+---
+
 ## Entry — Post-π0 doubling time slice (2026-05-08)
 
 **Question asked:** What does the doubling time look like if we restrict to results after the π0 release (2024-10-31)?

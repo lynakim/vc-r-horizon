@@ -37,3 +37,13 @@ These scripts and figures were generated during exploratory analysis but weren't
 **What it drove:** Compared success rates between sim and real-world systems, stratified by task duration bin and data quality tier.
 
 **Why archived:** The sample sizes per bin are too small (n=1–3) to draw reliable conclusions. The aggregate sim vs. real comparison is already summarized in the distributions box plot.
+
+---
+
+## Pre-π1 analysis (`scripts/pre_pi1_2026-06/`, `../figures/archive/pre_pi1_2026-06/`)
+
+**What it is:** The June 2026 analysis and plotting scripts and every figure they and earlier scripts made, including the METR overlay, the category split, the threshold panels and the binary-vs-rubric frontier.
+
+**Why archived:** They treat the longest published task as a "horizon" and mix human times with time limits and robot run times. Several rows they relied on were corrected or removed in December 2026 (see the top entry of `research_log.md`).
+
+**Running them:** They won't run from here without edits, because they look for `data/` one level up. To reproduce the June numbers, use the snapshot in `legacy_v1/`.

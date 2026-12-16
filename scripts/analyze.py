@@ -1,255 +1,216 @@
 #!/usr/bin/env python3
-"""
-Statistical analysis of robotic manipulation task horizons.
-Fits exponential growth models and estimates doubling times.
+"""Horizon analysis. Writes every number the blog post quotes to
+data/analysis_results.json.
+
+  1. suite_trend        published 50% physical task horizons (Physical
+                        Intelligence's shared suite) against model date
+  2. literature_curve   BEHAVIOR Robot Suite, the better of the two multi-task
+                        papers that support a success-vs-duration curve
+     second_curve       Implicit BC, the other one (rougher; see its docstring)
+  3. reported_frontier  longest task reported at >=50%, person clocks only
+  4. clock_check        the same frontier when clocks are mixed
+  5. yardstick_gap      same model, trained-task result vs suite horizon
+  6. curve_audit        which multi-task papers can support a curve, and why not
+
+Definitions are in horizon_core.py.
 """
 
-import pandas as pd
-import numpy as np
-from scipy.optimize import curve_fit
-from scipy.stats import pearsonr
-from datetime import datetime
-import os
 import json
+import os
+from datetime import date
 
-DATA_PATH = os.path.join(os.path.dirname(__file__), '..', 'data', 'manipulation_horizons.csv')
-FIGURES_DIR = os.path.join(os.path.dirname(__file__), '..', 'figures')
-os.makedirs(FIGURES_DIR, exist_ok=True)
+import numpy as np
+import pandas as pd
+from scipy import stats
 
+import horizon_core as hc
 
-def load_data():
-    df = pd.read_csv(DATA_PATH)
-    df['date'] = pd.to_datetime(df['date'])
-    df['days_since_2015'] = (df['date'] - pd.Timestamp('2015-01-01')).dt.days
-    df['years_since_2015'] = df['days_since_2015'] / 365.25
-    return df
-
-
-def compute_frontier(df, success_threshold=50, real_only=True):
-    """Compute frontier envelope at given success threshold.
-
-    By default the frontier is defined over real-world systems only —
-    sim-only results are tracked elsewhere but do not anchor the
-    envelope. Set real_only=False to include sim-only systems.
-    """
-    filtered = df[df['success_rate'] >= success_threshold].copy()
-    if real_only:
-        filtered = filtered[filtered['sim_or_real'] == 'real']
-    filtered = filtered.sort_values('date')
-    frontier_points = []
-    max_time = 0
-    for _, row in filtered.iterrows():
-        if row['human_time_seconds'] >= max_time:
-            max_time = row['human_time_seconds']
-            frontier_points.append(row)
-    return pd.DataFrame(frontier_points)
+# The 11 rows the June 2026 version plotted as "the frontier", with what the
+# December 2026 source checks found. Kept here so the correction is auditable.
+JUNE_2026_FRONTIER = [
+    ('Levine et al. Grasping', 4, 'kept'),
+    ('Dex-Net 2.0', 4, 'kept'),
+    ('QT-Opt', 4, 'kept'),
+    ('OpenAI Dactyl - Block', 10, 'kept, rate corrected'),
+    ('Form2Fit', 30, 'kept, rate corrected'),
+    ('SayCan', 90, 'removed: 47% execution, below 50%'),
+    ('Inner Monologue', 90, 'removed: rate averages mostly single-step tasks'),
+    ('Code as Policies', 120, 'removed: simulation only'),
+    ('ALOHA Unleashed - Hang Shirt', 120, 'removed: duration is a timeout'),
+    ('π0 (laundry folding)', 300, 'removed: duration is an episode cap'),
+    ('π0.5 (bedroom cleanup)', 720, 'removed: duration not tied to a scored task'),
+]
 
 
-def exponential_model(x, a, b):
-    """Exponential: y = a * exp(b * x)"""
-    return a * np.exp(b * x)
+def suite_trend(suite):
+    m = suite[(suite['role'] == 'robot_policy') & suite['date'].notna()].sort_values('date')
+    h, d = m['horizon_seconds'].to_numpy(float), list(m['date'])
+    fit = hc.doubling_fit(d, h)
+    reg = stats.linregress(hc.years(d), np.log(h))
+    half = stats.t.ppf(0.975, len(h) - 2) * reg.stderr
+    lo = [7.5, *h[1:]]
+    floor = [4.0, *h[1:]]
+    by = suite.set_index('model')['horizon_seconds']
+    return dict(
+        models=[dict(model=r.model, date=str(r.date.date()), horizon_seconds=r.horizon_seconds,
+                     label=hc.fmt(r.horizon_seconds)) for r in m.itertuples()],
+        fit=fit,
+        slope_95ci_per_year=[reg.slope - half, reg.slope + half],
+        endpoints_doubling_months=hc.pair_doubling(d[0], h[0], d[-1], h[-1]),
+        pairwise_doubling_months={
+            f'{a.model} -> {b.model}': hc.pair_doubling(a.date, a.horizon_seconds, b.date, b.horizon_seconds)
+            for a, b in zip(list(m.itertuples())[:-1], list(m.itertuples())[1:])},
+        if_first_point_7_5s=hc.doubling_fit(d, lo)['doubling_months'],
+        if_first_point_4s=hc.doubling_fit(d, floor)['doubling_months'],
+        throughput_doubling_months=hc.doubling_fit(d, m['throughput_per_hour'])['doubling_months'],
+        ratios={'pi1_over_pi0.7': by['π1'] / by['π0.7'],
+                'pi1_over_astra': by['π1'] / by['GPT-6.2 Astra'],
+                'pi1_over_fable': by['π1'] / by['Fable 5.2']},
+    )
 
 
-def fit_exponential(frontier_df):
-    """Fit exponential to frontier data and compute doubling time."""
-    if len(frontier_df) < 3:
-        print("Not enough frontier points for exponential fit (need ≥3)")
-        return None
-
-    x = frontier_df['years_since_2015'].values
-    y = frontier_df['human_time_seconds'].values
-
-    # Fit in log space for stability
-    log_y = np.log(y)
-    coeffs = np.polyfit(x, log_y, 1)
-    growth_rate = coeffs[0]  # per year
-    intercept = np.exp(coeffs[1])
-
-    # Doubling time
-    doubling_time_years = np.log(2) / growth_rate if growth_rate > 0 else float('inf')
-    doubling_time_months = doubling_time_years * 12
-
-    # R-squared
-    y_pred = intercept * np.exp(growth_rate * x)
-    log_y_pred = np.log(y_pred)
-    ss_res = np.sum((log_y - log_y_pred) ** 2)
-    ss_tot = np.sum((log_y - np.mean(log_y)) ** 2)
-    r_squared = 1 - ss_res / ss_tot if ss_tot > 0 else 0
-
-    # Confidence interval on growth rate via bootstrap
-    n_bootstrap = 1000
-    growth_rates_boot = []
-    rng = np.random.RandomState(42)
-    for _ in range(n_bootstrap):
-        idx = rng.choice(len(x), size=len(x), replace=True)
-        x_boot = x[idx]
-        log_y_boot = log_y[idx]
-        try:
-            c = np.polyfit(x_boot, log_y_boot, 1)
-            growth_rates_boot.append(c[0])
-        except:
-            pass
-
-    growth_rate_ci = (np.percentile(growth_rates_boot, 2.5),
-                      np.percentile(growth_rates_boot, 97.5)) if growth_rates_boot else (None, None)
-
-    doubling_ci = None
-    if growth_rate_ci[0] and growth_rate_ci[1]:
-        dt_high = np.log(2) / growth_rate_ci[0] * 12 if growth_rate_ci[0] > 0 else float('inf')
-        dt_low = np.log(2) / growth_rate_ci[1] * 12 if growth_rate_ci[1] > 0 else float('inf')
-        doubling_ci = (min(dt_low, dt_high), max(dt_low, dt_high))
-
-    results = {
-        'growth_rate_per_year': growth_rate,
-        'intercept': intercept,
-        'doubling_time_months': doubling_time_months,
-        'doubling_time_years': doubling_time_years,
-        'r_squared': r_squared,
-        'growth_rate_95ci': growth_rate_ci,
-        'doubling_time_95ci_months': doubling_ci,
-        'n_points': len(frontier_df),
-    }
-
-    return results
+def literature_curve(pt):
+    """BRS trained on 98-138 demonstrations of each task and evaluated on those
+    same tasks, so this is a specialist's horizon. Stage rates were measured
+    with a reset to the next stage after a failure (Sec 4), which is why
+    progress under an uninterrupted run can only be bounded."""
+    g = pt[pt['paper_id'] == 'behavior_robot_suite'].sort_values('human_time_seconds')
+    s, k, n = (g[c].to_numpy(float) for c in ('human_time_seconds', 'successes', 'num_trials'))
+    a, b = hc.fit_logistic(s, k, n)
+    lo, hi, inf = hc.horizon_interval(s, k, n)
+    stages = [[int(x) / 15 for x in v.split('|')] for v in g['stage_successes']]
+    bounds = [hc.progress_bounds(x) for x in stages]
+    h = hc.horizon(a, b)
+    return dict(
+        paper='BEHAVIOR Robot Suite (WB-VIMA)', intercept=a, slope=b,
+        horizon_50_seconds=h, horizon_50_label=hc.fmt(h),
+        trial_bootstrap_95=[lo, None if np.isinf(hi) else hi], share_without_crossing=inf,
+        horizon_80_seconds=hc.horizon(a, b, 0.8),
+        shortest_task_seconds=s.min(), longest_task_seconds=s.max(),
+        tasks=[dict(task=t, seconds=x, successes=int(kk), trials=int(nn),
+                    progress_low=p[0], progress_high=p[1], human_teleop_success_pct=int(u))
+               for t, x, kk, nn, p, u in zip(g['task_name'], s, k, n, bounds,
+                                             g['human_teleop_success_pct'])],
+        lowest_possible_progress=min(p[0] for p in bounds),
+    )
 
 
-def analyze_by_category(df):
-    """Analyze each category separately (real-world frontier)."""
-    results = {}
-    for cat in df['category'].unique():
-        cat_data = df[df['category'] == cat]
-        frontier = compute_frontier(cat_data, success_threshold=50, real_only=True)
-        if len(frontier) >= 3:
-            fit = fit_exponential(frontier)
-            results[cat] = fit
-        else:
-            results[cat] = {'error': f'Only {len(frontier)} frontier points, need ≥3'}
-    return results
+def second_curve(pt):
+    """Implicit BC's four real-robot tasks. Three of them take 19-22 s, so the
+    crossing rests on one longer task, and two of the scores give partial
+    credit. Scores are treated as fractions of 60 trials."""
+    g = pt[pt['paper_id'] == 'implicit_bc'].sort_values('human_time_seconds')
+    s, k, n = (g[c].to_numpy(float) for c in ('human_time_seconds', 'successes', 'num_trials'))
+    a, b = hc.fit_logistic(s, k, n)
+    lo, hi, inf = hc.horizon_interval(s, k, n)
+    h = hc.horizon(a, b)
+    return dict(paper='Implicit BC', horizon_50_seconds=h, horizon_50_label=hc.fmt(h),
+                trial_bootstrap_95=[lo, None if np.isinf(hi) else hi], share_without_crossing=inf,
+                tasks=[dict(task=t, seconds=x, score_pct=100 * kk / nn)
+                       for t, x, kk, nn in zip(g['task_name'], s, k, n)])
 
 
-def analyze_sim_sensitivity(df):
-    """Compare frontier fits with vs without sim systems."""
-    out = {}
-    for label, real_only in [('real_only', True), ('sim_and_real', False)]:
-        f = compute_frontier(df, success_threshold=50, real_only=real_only)
-        if len(f) >= 3:
-            out[label] = fit_exponential(f)
-            out[label]['frontier_systems'] = f['system_name'].tolist()
-        else:
-            out[label] = {'error': f'Only {len(f)} frontier points'}
+def describe(f):
+    out = hc.fit_frontier(f)
+    out['systems'] = [dict(system=r.system_name, date=str(r.date.date()),
+                           seconds=r.human_time_seconds, success=r.success_rate,
+                           clock=r.duration_clock) for r in f.itertuples()]
     return out
 
 
-def compare_with_metr():
-    """Compare robotics doubling time with METR's LLM agent findings."""
-    metr_findings = {
-        'overall_2019_2025': {'doubling_months': 7, 'note': 'METR overall finding'},
-        'recent_2024_2025': {'doubling_months': 4, 'note': 'METR accelerating trend'},
-        'web_arena': {'doubling_months': 7, 'note': 'WebArena agentic tasks, ~50x behind software'},
-        'self_driving_fsd': {'doubling_months': 20, 'note': 'Tesla FSD, slowest domain'},
-    }
-    return metr_findings
+def scaled(df, clock, k):
+    d = df.copy()
+    d.loc[d['duration_clock'] == clock, 'human_time_seconds'] *= k
+    return hc.fit_frontier(hc.frontier(d))['doubling_months']
 
 
-def print_results(results, category_results, metr_comparison):
-    """Print formatted analysis results."""
-    print("=" * 70)
-    print("ROBOTIC MANIPULATION TASK HORIZON ANALYSIS")
-    print("=" * 70)
-
-    if results:
-        print(f"\n--- Overall Frontier (all categories combined) ---")
-        print(f"  Growth rate: {results['growth_rate_per_year']:.3f} /year")
-        print(f"  Doubling time: {results['doubling_time_months']:.1f} months")
-        if results['doubling_time_95ci_months']:
-            lo, hi = results['doubling_time_95ci_months']
-            print(f"  Doubling time 95% CI: ({lo:.1f}, {hi:.1f}) months")
-        print(f"  R² (log-linear fit): {results['r_squared']:.3f}")
-        print(f"  Frontier data points: {results['n_points']}")
-    else:
-        print("\n  Insufficient data for overall fit.")
-
-    print(f"\n--- By Category ---")
-    for cat, res in category_results.items():
-        print(f"\n  {cat}:")
-        if 'error' in res:
-            print(f"    {res['error']}")
-        else:
-            print(f"    Doubling time: {res['doubling_time_months']:.1f} months")
-            print(f"    R²: {res['r_squared']:.3f}")
-            print(f"    Points: {res['n_points']}")
-
-    print(f"\n--- Comparison with METR LLM Agent Findings ---")
-    for domain, info in metr_comparison.items():
-        print(f"  {domain}: {info['doubling_months']} months ({info['note']})")
-
-    if results:
-        print(f"\n  Robot manipulation doubling: {results['doubling_time_months']:.1f} months")
-        ratio = results['doubling_time_months'] / 7
-        print(f"  Ratio vs METR overall (7mo): {ratio:.1f}x slower")
+def retimed(df, system, seconds):
+    d = df.copy()
+    assert (d['system_name'] == system).sum() == 1, system
+    d.loc[d['system_name'] == system, 'human_time_seconds'] = float(seconds)
+    return hc.fit_frontier(hc.frontier(d))
 
 
-def _serialize(d):
-    out = {}
-    for k, v in d.items():
-        if isinstance(v, (np.floating, np.integer)):
-            out[k] = float(v)
-        elif isinstance(v, tuple):
-            out[k] = [float(x) if x is not None else None for x in v]
-        else:
-            out[k] = v
+DERIVED_RATES = ['Form2Fit', 'FurnitureBench']   # rates we worked out, not printed
+KITCHEN = 'RT-1 (kitchen tasks with SayCan)'
+
+
+def reported_frontier(df):
+    f = hc.frontier(df)
+    loo = {f.iloc[i]['system_name']: hc.fit_frontier(f.drop(f.index[i]))['doubling_months']
+           for i in range(len(f))}
+    out = describe(f)
+    out.update(
+        n_estimated=int((f['duration_clock'] == 'person_estimate').sum()),
+        leave_one_out_range=[min(loo.values()), max(loo.values())], leave_one_out=loo,
+        strict=hc.fit_frontier(hc.frontier(df, strict=True)),
+        hand_estimates_x2=scaled(df, 'person_estimate', 2),
+        hand_estimates_x3=scaled(df, 'person_estimate', 3),
+        hand_estimates_half=scaled(df, 'person_estimate', 0.5),
+        kitchen_at_90s=retimed(df, KITCHEN, 90),   # our estimate before Dec 2026
+        kitchen_at_60s=retimed(df, KITCHEN, 60),
+        furniturebench_at_75s=retimed(df, 'FurnitureBench', 75),   # its hours column
+        without_derived_rates=hc.fit_frontier(hc.frontier(df[~df['system_name'].isin(DERIVED_RATES)])),
+        at_70=describe(hc.frontier(df, 70)), at_80=describe(hc.frontier(df, 80)))
+    e = hc.eligible(df)
+    out['all_eligible_rows'] = hc.fit_frontier(e)
     return out
 
 
-def save_results(results, category_results, sim_sensitivity=None):
-    """Save analysis results to JSON."""
-    output = {
-        'frontier_definition': 'real-world systems, success_rate >= 50%',
-        'overall': _serialize(results) if results else None,
-        'by_category': {cat: _serialize(res) for cat, res in category_results.items()},
-        'sim_sensitivity': {k: _serialize(v) for k, v in (sim_sensitivity or {}).items()},
-        'generated_at': datetime.now().isoformat(),
+def clock_check(df):
+    out = describe(hc.frontier(df, clocks=None))
+    out['through_2025'] = describe(hc.frontier(df[df['date'] < '2026-01-01'], clocks=None))
+    out['rows_by_clock'] = df['duration_clock'].value_counts().to_dict()
+    e = hc.eligible(df, clocks=None)
+    long = e[e['human_time_seconds'] > 130]
+    out['rows_over_130s'] = [dict(system=r.system_name, seconds=r.human_time_seconds,
+                                 clock=r.duration_clock) for r in long.itertuples()]
+    return out
+
+
+def yardstick_gap(suite):
+    h = suite.set_index('model')['horizon_seconds']
+    return {
+        'π0.5': dict(reported_seconds=[120, 300], reported_clock='unstated',
+                     horizon_seconds=h['π0.5'], ratio=[120 / h['π0.5'], 300 / h['π0.5']]),
+        'π1': dict(reported_seconds=[1560], reported_clock='robot_runtime',
+                   horizon_seconds=h['π1'], ratio=[1560 / h['π1']]),
     }
-    path = os.path.join(FIGURES_DIR, '..', 'data', 'analysis_results.json')
-    with open(path, 'w') as f:
-        json.dump(output, f, indent=2)
-    print(f"\nSaved analysis results to {path}")
+
+
+def curve_audit(pt):
+    """Can this paper's task table support a success-vs-duration curve?"""
+    out = {}
+    for pid, g in pt.groupby('paper_id', sort=False):
+        s, r = g['human_time_seconds'].astype(float), g['success_rate'].astype(float)
+        measured = bool((g['duration_clock'] == 'teleop_measured').all())
+        out[pid] = dict(
+            tasks=len(g), clocks=sorted(g['duration_clock'].unique()),
+            distinct_durations=int(s.nunique()), span=float(s.max() / s.min()),
+            crosses_50=bool((r < 50).any() and (r > 50).any()),
+            spearman=float(stats.spearmanr(s, r)[0]) if s.nunique() > 1 else None,
+            usable=measured and bool((r < 50).any() and (r > 50).any()) and s.nunique() >= 4)
+    return out
 
 
 def main():
-    print("Loading data...")
-    df = load_data()
-    print(f"Loaded {len(df)} data points")
-
-    if len(df) == 0:
-        print("No data. Populate data/manipulation_horizons.csv first.")
-        return
-
-    # Compute frontier (real-world only is the canonical definition)
-    frontier = compute_frontier(df, success_threshold=50, real_only=True)
-    print(f"Frontier points (real-world, ≥50%): {len(frontier)}")
-
-    # Fit exponential
-    results = fit_exponential(frontier) if len(frontier) >= 3 else None
-
-    # By category
-    category_results = analyze_by_category(df)
-
-    # Sim sensitivity
-    sim_sensitivity = analyze_sim_sensitivity(df)
-
-    # METR comparison data
-    metr_comparison = compare_with_metr()
-
-    # Print and save
-    print_results(results, category_results, metr_comparison)
-    print(f"\n--- Sim Sensitivity ---")
-    for k, v in sim_sensitivity.items():
-        if 'error' in v:
-            print(f"  {k}: {v['error']}")
-        else:
-            print(f"  {k}: doubling={v['doubling_time_months']:.1f}mo, R²={v['r_squared']:.3f}, N={v['n_points']}")
-    save_results(results, category_results, sim_sensitivity)
+    df, pt, suite = hc.load_rows(), hc.load_per_task(), hc.load_suite()
+    res = dict(
+        generated_on=str(date.today()),
+        dataset=dict(rows=len(df), sources=int(df['paper_url'].nunique()),
+                     first=str(df['date'].min().date()), last=str(df['date'].max().date()),
+                     source_check=df['source_check'].value_counts().to_dict(),
+                     trials_not_stated=int(df['num_trials'].isna().sum()),
+                     success_type=df['success_type'].value_counts().to_dict()),
+        suite_trend=suite_trend(suite), literature_curve=literature_curve(pt),
+        second_curve=second_curve(pt),
+        reported_frontier=reported_frontier(df), clock_check=clock_check(df),
+        yardstick_gap=yardstick_gap(suite), curve_audit=curve_audit(pt),
+        june_2026_frontier=[dict(system=a, seconds=b, outcome=c) for a, b, c in JUNE_2026_FRONTIER])
+    path = os.path.join(hc.DATA_DIR, 'analysis_results.json')
+    with open(path, 'w', encoding='utf-8') as fh:
+        json.dump(res, fh, indent=2, ensure_ascii=False, default=float)
+    print(json.dumps(res, indent=1, ensure_ascii=False, default=float))
 
 
 if __name__ == '__main__':

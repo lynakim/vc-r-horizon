@@ -33,6 +33,8 @@ def compute_frontier(df, success_threshold=50, real_only=True):
     filtered = df[df['success_rate'] >= success_threshold].copy()
     if real_only:
         filtered = filtered[filtered['sim_or_real'] == 'real']
+    # Criterion 3 (N >= 10): keep in sync with rebuild_dataset.compute_is_frontier
+    filtered = filtered[filtered['num_trials'] >= 10]
     filtered = filtered.sort_values('date')
     frontier_points = []
     max_time = 0

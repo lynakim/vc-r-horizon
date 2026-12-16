@@ -1,0 +1,8 @@
+model,date,date_source,role,horizon_seconds,throughput_per_hour,source_locator,notes
+π0.5,2025-04-22,arXiv 2504.16054 v1,robot_policy,8,3.3,"pi1 paper, horizon and throughput figures","Sits at the floor: 8 s is also the shortest task length in the suite"
+π0.7,2026-04-16,arXiv 2604.15483 v1,robot_policy,39,9.9,"pi1 paper, horizon and throughput figures",
+π1-dev1,,not stated,development_checkpoint,71,,"pi1 paper, horizon figure","Date not published, so excluded from any trend"
+π1-dev2,,not stated,development_checkpoint,130,,"pi1 paper, horizon figure","Date not published, so excluded from any trend"
+π1,2026-12-16,release date of post,robot_policy,413,30.6,"pi1 paper, horizon and throughput figures",
+GPT-6.2 Astra,,not used,general_llm_baseline,32,4.6,"pi1 paper, horizon and throughput figures","General-purpose model driving the same robot"
+Fable 5.2,,not used,general_llm_baseline,20,2.3,"pi1 paper, horizon and throughput figures","General-purpose model driving the same robot"

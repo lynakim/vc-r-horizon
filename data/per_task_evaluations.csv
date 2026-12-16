@@ -1,30 +1,39 @@
-paper_id,paper_date,paper_url,task_name,success_rate,num_trials,human_time_seconds,scoring_type,human_time_source,notes
-aloha_unleashed,2024-10-13,https://arxiv.org/abs/2410.13126,ShirtEasy,75,20,60,binary,defended_estimate,Paper Tab. 1; 80s timeout but easier variant — human time ~60s
-aloha_unleashed,2024-10-13,https://arxiv.org/abs/2410.13126,ShirtMessy,70,20,120,binary,published_baseline,Paper Tab. 1; 120s timeout
-aloha_unleashed,2024-10-13,https://arxiv.org/abs/2410.13126,LaceEasy,70,20,80,binary,published_baseline,Paper Tab. 1; 80s timeout
-aloha_unleashed,2024-10-13,https://arxiv.org/abs/2410.13126,LaceMessy,40,20,100,binary,defended_estimate,Paper Tab. 1; harder lace state ~100s human
-aloha_unleashed,2024-10-13,https://arxiv.org/abs/2410.13126,FingerReplace,75,20,80,binary,published_baseline,Paper Tab. 1; 80s timeout
-aloha_unleashed,2024-10-13,https://arxiv.org/abs/2410.13126,GearInsert-1,95,20,25,rubric,defended_estimate,Paper Tab. 1; partial credit 1 of 3 gears (~25s human)
-aloha_unleashed,2024-10-13,https://arxiv.org/abs/2410.13126,GearInsert-2,75,20,50,rubric,defended_estimate,Paper Tab. 1; partial credit 2 of 3 gears (~50s human)
-aloha_unleashed,2024-10-13,https://arxiv.org/abs/2410.13126,GearInsert-3,40,20,80,binary,published_baseline,Paper Tab. 1; all 3 gears (80s timeout)
-aloha_unleashed,2024-10-13,https://arxiv.org/abs/2410.13126,RandomKitchen-Bowl,95,20,15,rubric,defended_estimate,Paper Tab. 1; bowl only (~15s human)
-aloha_unleashed,2024-10-13,https://arxiv.org/abs/2410.13126,RandomKitchen-BowlCup,65,20,30,rubric,defended_estimate,Paper Tab. 1; bowl + cup (~30s human)
-aloha_unleashed,2024-10-13,https://arxiv.org/abs/2410.13126,RandomKitchen-BowlCupFork,25,20,50,binary,defended_estimate,Paper Tab. 1; all 3 items (~50s human)
-mobile_aloha,2024-01-04,https://arxiv.org/abs/2401.02117,WipeWine,95,20,26,binary,published_baseline,Paper §VI; 26s/demo stated explicitly
-mobile_aloha,2024-01-04,https://arxiv.org/abs/2401.02117,UseCabinet,85,20,30,binary,defended_estimate,Paper Tab. 1; ~30s estimate
-mobile_aloha,2024-01-04,https://arxiv.org/abs/2401.02117,CallElevator,95,20,45,binary,defended_estimate,Paper Tab. 1; full task ~45s
-mobile_aloha,2024-01-04,https://arxiv.org/abs/2401.02117,HighFive,85,20,40,binary,defended_estimate,Paper Tab. 1; ~40s estimate
-mobile_aloha,2024-01-04,https://arxiv.org/abs/2401.02117,PushChairs,80,20,40,binary,defended_estimate,Paper Tab. 1; 5 chairs ~40s
-mobile_aloha,2024-01-04,https://arxiv.org/abs/2401.02117,RinsePan,80,20,22,binary,defended_estimate,Paper Tab. 1; ~22s
-mobile_aloha,2024-01-04,https://arxiv.org/abs/2401.02117,CookShrimp,40,5,75,binary,published_baseline,Paper §VI; 75s long-horizon stated; only N=5
-gemini_robotics,2025-03-12,https://arxiv.org/abs/2503.20020,ScoopNuts,100,20,20,binary,defended_estimate,Paper Fig. 23; specialist; ~20s
-gemini_robotics,2025-03-12,https://arxiv.org/abs/2503.20020,LunchBox,100,20,120,binary,published_baseline,Paper §4.1; over 2 minutes stated
-gemini_robotics,2025-03-12,https://arxiv.org/abs/2503.20020,PlayingCards,90,20,30,binary,defended_estimate,Paper Fig. 23; specialist; multi-step card task ~30s
-gemini_robotics,2025-03-12,https://arxiv.org/abs/2503.20020,SpellingGame,83,12,60,binary,defended_estimate,Paper Fig. 23; specialist; alphabet tile arrangement ~60s
-gemini_robotics,2025-03-12,https://arxiv.org/abs/2503.20020,SnapPeas,55,20,30,binary,defended_estimate,Paper Fig. 23; specialist; tongs use ~30s
-gemini_robotics,2025-03-12,https://arxiv.org/abs/2503.20020,Origami,45,20,60,binary,defended_estimate,Paper Fig. 23; specialist; first fold ~60s
-pi0_6,2025-11-17,https://arxiv.org/abs/2511.14759,SingleShirtStrict,97,50,200,binary,published_baseline,Paper §VI-C-1; failure-mode ablation; 200s timeout
-pi0_6,2025-11-17,https://arxiv.org/abs/2511.14759,SimpleLaundry,95,100,200,rubric,defended_estimate,Paper §VI-A; t-shirts+shorts; 90%+ from Fig 8
-pi0_6,2025-11-17,https://arxiv.org/abs/2511.14759,DiverseLaundry,75,450,500,rubric,published_baseline,Paper §VI-A Fig 8; ~70-80% range with RECAP
-pi0_6,2025-11-17,https://arxiv.org/abs/2511.14759,Espresso,90,414,200,rubric,published_baseline,Paper §VI-A Fig 8; 90%+ range with RECAP
-pi0_6,2025-11-17,https://arxiv.org/abs/2511.14759,BoxAssembly,90,200,600,rubric,published_baseline,Paper §VI-C; 4 stages each ~90%; 600s time limit
+paper_id,paper_date,paper_url,task_name,success_rate,num_trials,successes,stage_successes,human_time_seconds,duration_clock,scoring_type,human_time_source,human_teleop_success_pct,notes
+aloha_unleashed,2024-10-17,https://arxiv.org/abs/2410.13126,ShirtEasy,75,20,,,80,deadline,binary,published_baseline,,"Table 1. Duration is the evaluation timeout (Sec 4.1): 120 s for ShirtMessy, 80 s for every other task. Median teleop demo is about 29 s (Sec 4.3)"
+aloha_unleashed,2024-10-17,https://arxiv.org/abs/2410.13126,ShirtMessy,70,20,,,120,deadline,binary,published_baseline,,"Table 1. Duration is the evaluation timeout (Sec 4.1): 120 s for ShirtMessy, 80 s for every other task"
+aloha_unleashed,2024-10-17,https://arxiv.org/abs/2410.13126,LaceEasy,70,20,,,80,deadline,binary,published_baseline,,"Table 1. Duration is the evaluation timeout (Sec 4.1): 120 s for ShirtMessy, 80 s for every other task"
+aloha_unleashed,2024-10-17,https://arxiv.org/abs/2410.13126,LaceMessy,40,20,,,80,deadline,binary,published_baseline,,"Table 1. Duration is the evaluation timeout (Sec 4.1): 120 s for ShirtMessy, 80 s for every other task"
+aloha_unleashed,2024-10-17,https://arxiv.org/abs/2410.13126,FingerReplace,75,20,,,80,deadline,binary,published_baseline,,"Table 1. Duration is the evaluation timeout (Sec 4.1): 120 s for ShirtMessy, 80 s for every other task"
+aloha_unleashed,2024-10-17,https://arxiv.org/abs/2410.13126,GearInsert-1,95,20,,,80,deadline,binary,published_baseline,,"Table 1. Duration is the evaluation timeout (Sec 4.1): 120 s for ShirtMessy, 80 s for every other task. Success = at least this many gears inserted"
+aloha_unleashed,2024-10-17,https://arxiv.org/abs/2410.13126,GearInsert-2,75,20,,,80,deadline,binary,published_baseline,,"Table 1. Duration is the evaluation timeout (Sec 4.1): 120 s for ShirtMessy, 80 s for every other task. Success = at least this many gears inserted"
+aloha_unleashed,2024-10-17,https://arxiv.org/abs/2410.13126,GearInsert-3,40,20,,,80,deadline,binary,published_baseline,,"Table 1. Duration is the evaluation timeout (Sec 4.1): 120 s for ShirtMessy, 80 s for every other task. Success = at least this many gears inserted"
+aloha_unleashed,2024-10-17,https://arxiv.org/abs/2410.13126,RandomKitchen-Bowl,95,20,,,80,deadline,binary,published_baseline,,"Table 1. Duration is the evaluation timeout (Sec 4.1): 120 s for ShirtMessy, 80 s for every other task. Success = at least these items placed"
+aloha_unleashed,2024-10-17,https://arxiv.org/abs/2410.13126,RandomKitchen-BowlCup,65,20,,,80,deadline,binary,published_baseline,,"Table 1. Duration is the evaluation timeout (Sec 4.1): 120 s for ShirtMessy, 80 s for every other task. Success = at least these items placed"
+aloha_unleashed,2024-10-17,https://arxiv.org/abs/2410.13126,RandomKitchen-BowlCupFork,25,20,,,80,deadline,binary,published_baseline,,"Table 1. Duration is the evaluation timeout (Sec 4.1): 120 s for ShirtMessy, 80 s for every other task. Success = at least these items placed"
+mobile_aloha,2024-01-04,https://arxiv.org/abs/2401.02117,WipeWine,95,20,,,26,person_estimate,binary,defended_estimate,,Table 1. 26 s is our estimate; an earlier note wrongly said the paper states it. User study (Sec 8): novices reach 28 s by teleop after practice
+mobile_aloha,2024-01-04,https://arxiv.org/abs/2401.02117,UseCabinet,85,20,,,30,person_estimate,binary,defended_estimate,,Table 1. Our estimate. User study (Sec 8): novices reach 36 s by teleop after practice
+mobile_aloha,2024-01-04,https://arxiv.org/abs/2401.02117,CallElevator,95,20,,,45,person_estimate,binary,defended_estimate,,Table 1. Our estimate; no duration in paper
+mobile_aloha,2024-01-04,https://arxiv.org/abs/2401.02117,HighFive,85,20,,,40,person_estimate,binary,defended_estimate,,Paper Tab. 1; ~40s estimate
+mobile_aloha,2024-01-04,https://arxiv.org/abs/2401.02117,PushChairs,80,20,,,40,person_estimate,binary,defended_estimate,,Paper Tab. 1; 5 chairs ~40s
+mobile_aloha,2024-01-04,https://arxiv.org/abs/2401.02117,RinsePan,80,20,,,22,person_estimate,binary,defended_estimate,,Paper Tab. 1; ~22s
+mobile_aloha,2024-01-04,https://arxiv.org/abs/2401.02117,CookShrimp,40,5,,,75,unstated,binary,published_baseline,,"Table 1. ""75-second"" task, clock not stated; N=5, below the N>=10 bar"
+gemini_robotics,2025-03-12,https://arxiv.org/abs/2503.20020,ScoopNuts,100,20,,,20,person_estimate,binary,defended_estimate,,Paper Fig. 23; specialist; ~20s
+gemini_robotics,2025-03-12,https://arxiv.org/abs/2503.20020,LunchBox,100,20,,,120,unstated,binary,published_baseline,,"Sec 4.1. ""Over 2 minutes"", clock not stated"
+gemini_robotics,2025-03-12,https://arxiv.org/abs/2503.20020,PlayingCards,90,20,,,30,person_estimate,binary,defended_estimate,,Paper Fig. 23; specialist; multi-step card task ~30s
+gemini_robotics,2025-03-12,https://arxiv.org/abs/2503.20020,SpellingGame,83,12,,,60,person_estimate,binary,defended_estimate,,Paper Fig. 23; specialist; alphabet tile arrangement ~60s
+gemini_robotics,2025-03-12,https://arxiv.org/abs/2503.20020,SnapPeas,55,20,,,30,person_estimate,binary,defended_estimate,,Paper Fig. 23; specialist; tongs use ~30s
+gemini_robotics,2025-03-12,https://arxiv.org/abs/2503.20020,Origami,45,20,,,60,person_estimate,binary,defended_estimate,,Paper Fig. 23; specialist; first fold ~60s
+pistar0_6,2025-11-17,https://arxiv.org/abs/2511.14759,SingleShirtStrict,97,50,,,200,deadline,binary,published_baseline,,Sec VI-C4. 200 s is the success deadline. Trial count unverified
+pistar0_6,2025-11-17,https://arxiv.org/abs/2511.14759,SimpleLaundry,95,,,,200,deadline,binary,published_baseline,,"T-shirts and shorts. Binary; text says >90%, 95 is our reading. 200 s is the success deadline. Trial count not stated in body text"
+pistar0_6,2025-11-17,https://arxiv.org/abs/2511.14759,DiverseLaundry,75,450,,,500,deadline,binary,published_baseline,,"Binary. Rate is chart-only, 75 is our reading. 500 s is the success deadline. Trial count unverified"
+pistar0_6,2025-11-17,https://arxiv.org/abs/2511.14759,Espresso,90,414,,,200,deadline,binary,published_baseline,,Binary; text says 90%+. 200 s is the success deadline. Trial count unverified
+pistar0_6,2025-11-17,https://arxiv.org/abs/2511.14759,BoxAssembly,90,,,,600,deadline,binary,published_baseline,,Binary; text says about 90%. 600 s is the success deadline. Trial count not stated in body text
+behavior_robot_suite,2025-03-07,https://arxiv.org/abs/2503.05652,PutItemsOntoShelves,93,15,14,14|15,60,teleop_measured,binary,published_baseline,89,"WB-VIMA entire-task success, Table A.XII. Duration is average human teleoperation time (App D.1)"
+behavior_robot_suite,2025-03-07,https://arxiv.org/abs/2503.05652,CleanToilet,53,15,8,15|12|15|15|15|11,120,teleop_measured,binary,published_baseline,61,"WB-VIMA entire-task success, Table A.X. Duration is average human teleoperation time (App D.1)"
+behavior_robot_suite,2025-03-07,https://arxiv.org/abs/2503.05652,LayClothesOut,53,15,8,13|14|12|9,120,teleop_measured,binary,published_baseline,50,"WB-VIMA entire-task success, Table A.XIII. Duration is average human teleoperation time (App D.1)"
+behavior_robot_suite,2025-03-07,https://arxiv.org/abs/2503.05652,TakeTrashOutside,53,15,8,12|15|13|13,130,teleop_measured,binary,published_baseline,76,"WB-VIMA entire-task success, Table A.XI. Duration is average human teleoperation time (App D.1)"
+behavior_robot_suite,2025-03-07,https://arxiv.org/abs/2503.05652,CleanHouseAfterParty,40,15,6,15|12|12|11|14|14,210,teleop_measured,binary,published_baseline,68,"WB-VIMA entire-task success, Table A.IX. Duration is average human teleoperation time (App D.1)"
+implicit_bc,2021-09-01,https://arxiv.org/abs/2109.00137,Multimodal,88.3,60,53,,19.0,teleop_measured,binary,published_baseline,,"Real-robot results table, best implicit policy. Duration is the mean teleoperated demonstration"
+implicit_bc,2021-09-01,https://arxiv.org/abs/2109.00137,PushRedThenGreen,85.0,60,51,,19.1,teleop_measured,binary,published_baseline,,"Real-robot results table, best implicit policy. Duration is the mean teleoperated demonstration"
+implicit_bc,2021-09-01,https://arxiv.org/abs/2109.00137,InsertBlue,83.3,60,50,,22.1,teleop_measured,rubric_progress,published_baseline,,"Real-robot results table. Partial insertion scores 0.5, so successes is a score total, not a count"
+implicit_bc,2021-09-01,https://arxiv.org/abs/2109.00137,SortBlueFromYellow,48.3,60,29,,45.2,teleop_measured,rubric_progress,published_baseline,,"Real-robot results table. Each of eight blocks scores 1/8, so successes is a score total, not a count"
