@@ -1,0 +1,42 @@
+{
+  "resources": 305,
+  "versions": 418,
+  "evaluation_designs": 418,
+  "relationships": 56,
+  "evidence_facts": 625,
+  "coverage_rows": 77,
+  "coverage_gap_rows": 11,
+  "lane_a_gap_rows": 10,
+  "deep_audit_resources": 23,
+  "included_screened": 305,
+  "excluded_screened": 104,
+  "unresolved": 3,
+  "unresolved_candidates_adjudicated": 24,
+  "unresolved_candidates_included": 20,
+  "unresolved_candidates_excluded": 2,
+  "residual_unresolved": 3,
+  "version_records_screened": 113,
+  "independent_exclusion_reviews": 13,
+  "independent_exclusion_reviews_required": 13,
+  "independent_exclusion_review_complete": true,
+  "sentinels_retrieved": 18,
+  "closure_pass_screening_rows": 401,
+  "closure_pass_cells": 48,
+  "closure_exposed_results": 396,
+  "p11_exposed_results": 194,
+  "p12_exposed_results": 202,
+  "version_reconciliation_rows": 305,
+  "newly_reconciled_material_versions": 40,
+  "version_reconciliation_outcomes": {
+    "history_unavailable": 157,
+    "material_versions_already_captured": 35,
+    "new_material_version_found": 25,
+    "no_material_version_found": 88
+  },
+  "lane_a": {
+    "A_enabler_only": 61,
+    "A_not_fit": 23,
+    "A_promising_missing_data": 62,
+    "A_sim_only": 159
+  }
+}
