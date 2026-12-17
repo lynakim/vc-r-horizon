@@ -4,6 +4,148 @@
 
 ---
 
+## Entry — Two-year projection added to the post; reverses "we aren't going to extrapolate" (2026-12-16)
+
+**Decision (Lyna):** the post should say what the findings imply if they are projected forward. The section "If the trend holds" replaces the line that said we wouldn't extrapolate.
+
+**Method** (`scripts/project_horizons.py`, output in `data/projection_results.json`): start at π1's 413 s and hold one doubling time constant for 24 months. The record is 25.5 months long, so the figure and the table's two date columns stop there. Later crossing dates only show how far off a mark is.
+
+| Scenario | Doubling | Dec 2027 | Dec 2028 | Passes 32 min |
+|---|---|---|---|---|
+| Five-model fit | 4.4 mo | 45 min | 5.0 h | Oct 2027 |
+| Without π1 | 6.6 mo | 24 min | 1.4 h | Mar 2028 |
+| Slow end of the fit's 95% interval | 10.7 mo | 15 min | 33 min | Dec 2028 |
+| Reported frontier's pace | 23.8 mo | 10 min | 14 min | May 2031 |
+| 80% mark at its own pace, from 23.5 s | 6.7 mo | 81 s | 4.6 min | Jul 2030 |
+
+**How weak this is**
+- The 95% prediction interval for December 2027 is 72 s to 9.4 h.
+- Back-test: the fit through π0.7 predicts 87 s for π1's date, against 413 s measured (4.7x). The fit through π0.6 predicted 35 s for π0.7, against 39 s.
+- π1 sits above the trend line (237 s). Starting from the line delays the five-model dates by 3.5 months.
+- Before π1, every 80% value is below the suite's shortest task (8 s), so the 80% pace is the weakest input.
+
+**Judgment calls to revisit**
+- The "planning number" for the end of 2027 (25–45 min at 50%, a minute or two at 80%) is a judgment, not an output of the fit. The post says so.
+- The slowest row uses the reported frontier's pace, which the entry below calls weak evidence. The post labels it a slow case, not an estimate. If the frontier's rate is ever dropped, this row goes too.
+
+---
+
+## Entry — Limits re-ranked; the record's growth rate is weak evidence (2026-12-16)
+
+**Trigger:** Lyna asked for a sober account of the limits, worked into the next steps.
+
+**New checks** (`frontier_stress()` in `scripts/analyze.py`, on operator times)
+
+| Check | Result |
+|---|---|
+| Shuffle the dates of the 29 eligible rows, 3,000 times | median R² 0.82, against 0.74 in the real order. 70% of shuffles with at least four record points (61% of all shuffles) fit as well or better |
+| Rank correlation of date and duration, all 29 eligible rows | 0.54 |
+| One missed paper: 30 s in 2016 / 30 s in 2017 / 120 s in 2021 / 300 s in 2025 | 33.8 / 27.4 / 22.0 / 22.3 mo, against 23.8 |
+| 95% (Wilson) range on each record point's success rate | falls below 50% for RT-1 kitchen (10/15: 42–85%) and BEHAVIOR trash (8/15: 30–75%) |
+
+**Reading:** later papers do report longer tasks, but R² can't support a growth rate, because a running maximum only rises. An early missed result moves the rate more than a late one.
+
+**Changes to the post:** limits are now ordered by which claims they threaten, starting with the absence of any finished-task horizon across robot models. A new "Next steps" section ties each step to a limit. The short version now says π1's suite is scored on steps completed.
+
+**Decision (Lyna, 2026-12-17):** the short version keeps the record's doubling time, with its caveats in the same bullet: the 17–36 month range, six of seven times estimated, and a record can only rise.
+
+---
+
+## Entry — All durations now mean operator time; reported frontier 23.0 → 23.8 mo, N=10 → 7 (2026-12-16)
+
+**Decision (Lyna):** every duration, including our own estimates, should be how long an operator takes to do the task by driving the robot, not how long a person takes by hand.
+
+**Why it matters:** the frontier mixed the two. Our 23 estimates were by-hand guesses, while BEHAVIOR and FurnitureBench were operator times. The gap is large. RT-1's authors timed people at 2–4 s on its single-step instructions, and the 87,212 operator demonstrations they released average 14.5 s.
+
+**Evidence:** `scripts/read_operator_times.py` works out demonstration lengths from public robot datasets and adds five times printed in papers or code. The output is `data/operator_times.csv`. Estimates are built from these parts:
+
+| Part | Estimate | Measured values |
+|---|---|---|
+| Pick up one object | 7 s (4–11) | 3.7, 7.7, 10.8 |
+| Pick up and place one object | 15 s (7–21) | 6.6, 14.2, 17.1, 20.8 |
+| Turn an object in a robot hand | 45 s (30–60) | 30, 47, 60 |
+| Drive across a kitchen | 10 s (5–15) | none; our guess |
+
+**Frontier rows, before and after**
+
+| Row | By hand | Operator | Still on the frontier? |
+|---|---|---|---|
+| Levine, Dex-Net 2.0, QT-Opt | 4 s | 7 s | yes |
+| Dactyl block | 10 s | 45 s | yes |
+| Form2Fit | 30 s | 60 s | yes |
+| RT-1 kitchen | 30 s | 85 s (40–120) | yes |
+| FurnitureBench | 37 s (already operator) | 37 s | no, below 85 s |
+| Mobile ALOHA elevator | 45 s | 45 s, now measured | no |
+| UMI dish washing | 60 s | 60 s | no |
+| BEHAVIOR trash | 130 s (already operator) | 130 s | yes |
+
+**Results**
+
+| Quantity | Before | After |
+|---|---|---|
+| Reported frontier | 23.0 mo, R² 0.89, N=10 | 23.8 mo, R² 0.74, N=7 |
+| Leave-one-out | 22.2–24.6 | 19.8–25.6 |
+| Strict (no ties) | 25.7 | 29.4 |
+| All estimates low / high | n/a | 24.0 / 27.8 |
+| Each estimate random in its range, 95% | n/a | 21.6–36.3, median 27.0 |
+| Measured operator times only | 16.4 (N=3) | 17.3 (N=4) |
+| ≥70% / ≥80% | 24.9 / 25.7 | 33.6 / 35.5 |
+| RT-1 kitchen at 40 / 120 / 139 s | n/a | 27.3 / 22.7 / 16.9 |
+| All clocks mixed | 16.8 | 18.5 |
+
+The central figure barely moved because short and long estimates rose together. The uncertainty is wider than the old 17–26 range suggested.
+
+**The choice that matters most:** RT-1's kitchen requests. 85 s is 2.4 objects × (one 15 s pick and place + two 10 s drives). If all 9.6 steps took 14.5 s, the total would be 139 s, above BEHAVIOR's 130 s, and BEHAVIOR would drop off the frontier.
+
+**Corrections found on the way**
+- Mobile ALOHA's 45 s was called our estimate. It is exactly the length of the authors' operator recordings: the first 45 s of 170 s recordings, which is what they trained on. The other six task times in `per_task_evaluations.csv` match their recording lengths too. These are fixed-length recordings, so they are at or above the true task time.
+- FurnitureBench's 37 s was in doubt because another column implies 75 s. The 2,500 public recordings of that task average 41 s across all randomness levels, which supports 37. The 75 s check is gone.
+- ACT slot-battery goes from 11 s to 12 s, the released recordings' length.
+- Mobile ALOHA now has operator times for all seven tasks but still can't support a success curve. Only Cook Shrimp is below 50%, with five trials. `curve_audit` now drops tasks with fewer than 10 trials. Counting it anyway puts the crossing at 196 s, far beyond the longest task (75 s).
+
+**Weak spots**
+- Nobody drove Dactyl's hand, so 45 s is borrowed from other hands and slightly different rotations.
+- The same kind of task varies about threefold between datasets, mostly by robot and control method.
+- About 16% of BridgeData V2 is scripted rather than teleoperated, which may pull its averages down.
+- UMI's demonstrations used a hand-held gripper, which the paper finds over 3x faster than driving a robot. Our 60 s is for driving one.
+
+---
+
+## Entry — π0 and π0.6 read from the π1 paper's chart; suite trend 3.6 → 4.4 mo (2026-12-16)
+
+**Trigger:** Comparing our method with the π1 release showed that its Figure 7 plots five released models. We had fitted only the three whose horizons are printed (π0.5, π0.7, π1).
+
+**Method:** The figure is vector art, so `scripts/read_pi1_chart.py` takes marker positions straight from the PDF and calibrates them on the printed ticks. It returns all seven printed horizons to within 2% and all five printed throughputs to the printed decimal. The PDF isn't stored in the repo.
+
+| | Horizon | Error bar on chart | Successes per hour |
+|---|---|---|---|
+| π0 (Oct 2024) | 7.2 s | 3–10 s | 2.1 |
+| π0.6 (Nov 2025) | 24.5 s | 20–33 s | 5.5 |
+
+**Result**
+
+| Suite trend | Doubling |
+|---|---|
+| Five released models (used) | **4.4 mo**, R² 0.91, 95% interval 2.8–10.7 |
+| Three printed models (before) | 3.6 mo |
+| Without π1 | 6.6 mo |
+| Leaving out any one model | 3.6–6.6 mo |
+| π0 and π0.5 both at 4 s | 3.7 mo |
+| The paper's own dashed line, as drawn | 4.39 mo |
+
+The paper's line is an ordinary log-linear fit to the same five models: refitting with its plotted dates and values gives 4.39. It never prints a doubling time.
+
+**At 80% of steps instead of 50%:** read off the same fitted curves, π1's horizon is 23.5 s and π0.7's is 7.0 s, so the lead is 3.4× instead of 10.6×. π1's plotted averages agree: 85% on tasks of about 16 s, 70% at about 39 s. Only π1 and π1-dev1 reach 80% on tasks as long as the suite's shortest (8 s). The rest, π0.7 included, are extrapolations.
+
+**Corrections to the two entries below:** the growth interval no longer includes zero. The paper does show error bars, though it doesn't say what they are. Its curve is identifiable too: every plotted line matches a logistic in log time, the form we use for BEHAVIOR.
+
+**Choices and loose ends**
+- The paper's two horizon panels disagree slightly. π0.6 is 24.5 s on the left and 26.0 s on the right; Fable 5.2 is 19.9 s and 18.3 s, printed as 20. We use the left panel because it matches every printed value. The right panel's values give the same 4.4 months.
+- The chart plots π0.6 at mid-October 2025. Its model card is dated 17 November 2025, which we use. This doesn't change the result either.
+- π0's 7.2 s is below the suite's shortest task (8 s), so it is an extrapolation.
+
+---
+
 ## Entry — Remaining 25 rows re-checked; Inner Monologue point invalid; reported frontier 18.3 → 23.0 mo (2026-12-16)
 
 **Trigger:** The entry below left 25 rows unchecked, and only abstracts read for three more. All were read against the papers' text. Dates and titles of every arXiv source were also compared with arXiv's own records.

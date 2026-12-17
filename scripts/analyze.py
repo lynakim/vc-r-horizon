@@ -7,7 +7,8 @@ data/analysis_results.json.
   2. literature_curve   BEHAVIOR Robot Suite, the better of the two multi-task
                         papers that support a success-vs-duration curve
      second_curve       Implicit BC, the other one (rougher; see its docstring)
-  3. reported_frontier  longest task reported at >=50%, person clocks only
+  3. reported_frontier  longest task reported at >=50%, operator time only
+     frontier_stress    how much of that trend the data can actually support
   4. clock_check        the same frontier when clocks are mixed
   5. yardstick_gap      same model, trained-task result vs suite horizon
   6. curve_audit        which multi-task papers can support a curve, and why not
@@ -28,11 +29,11 @@ import horizon_core as hc
 # The 11 rows the June 2026 version plotted as "the frontier", with what the
 # December 2026 source checks found. Kept here so the correction is auditable.
 JUNE_2026_FRONTIER = [
-    ('Levine et al. Grasping', 4, 'kept'),
-    ('Dex-Net 2.0', 4, 'kept'),
-    ('QT-Opt', 4, 'kept'),
-    ('OpenAI Dactyl - Block', 10, 'kept, rate corrected'),
-    ('Form2Fit', 30, 'kept, rate corrected'),
+    ('Levine et al. Grasping', 4, 'kept, re-timed for an operator'),
+    ('Dex-Net 2.0', 4, 'kept, re-timed for an operator'),
+    ('QT-Opt', 4, 'kept, re-timed for an operator'),
+    ('OpenAI Dactyl - Block', 10, 'kept, rate corrected, re-timed for an operator'),
+    ('Form2Fit', 30, 'kept, rate corrected, re-timed for an operator'),
     ('SayCan', 90, 'removed: 47% execution, below 50%'),
     ('Inner Monologue', 90, 'removed: rate averages mostly single-step tasks'),
     ('Code as Policies', 120, 'removed: simulation only'),
@@ -43,26 +44,36 @@ JUNE_2026_FRONTIER = [
 
 
 def suite_trend(suite):
+    """Trend over the five released models. Horizons for π0 and π0.6 are read
+    from the paper's Figure 7 (scripts/read_pi1_chart.py); the rest are printed.
+    Unreleased checkpoints and general-purpose models are left out, as in the
+    paper's own trend line."""
     m = suite[(suite['role'] == 'robot_policy') & suite['date'].notna()].sort_values('date')
     h, d = m['horizon_seconds'].to_numpy(float), list(m['date'])
     fit = hc.doubling_fit(d, h)
     reg = stats.linregress(hc.years(d), np.log(h))
     half = stats.t.ppf(0.975, len(h) - 2) * reg.stderr
-    lo = [7.5, *h[1:]]
-    floor = [4.0, *h[1:]]
+    months = lambda keep, v=h: hc.doubling_fit([x for x, k in zip(d, keep) if k], v[keep])['doubling_months']
+    early = m['model'].isin(['π0', 'π0.5']).to_numpy()   # at or below the shortest task, 8 s
     by = suite.set_index('model')['horizon_seconds']
+    at80 = suite.set_index('model')['chart_horizon_80_seconds']   # read off the paper's fitted curves
     return dict(
         models=[dict(model=r.model, date=str(r.date.date()), horizon_seconds=r.horizon_seconds,
-                     label=hc.fmt(r.horizon_seconds)) for r in m.itertuples()],
+                     label=hc.fmt(r.horizon_seconds), value_source=r.value_source,
+                     chart_bar=[r.chart_bar_low, r.chart_bar_high]) for r in m.itertuples()],
         fit=fit,
         slope_95ci_per_year=[reg.slope - half, reg.slope + half],
-        endpoints_doubling_months=hc.pair_doubling(d[0], h[0], d[-1], h[-1]),
+        doubling_95ci_months=[12 * np.log(2) / (reg.slope + half), 12 * np.log(2) / (reg.slope - half)],
+        leave_one_out={x: months((m['model'] != x).to_numpy()) for x in m['model']},
+        paper_trend_line_refit=hc.doubling_fit(m['chart_date'], m['chart_horizon_seconds'])['doubling_months'],
+        printed_values_only=months((m['value_source'] == 'printed').to_numpy()),
+        early_points_at_4s=months(np.ones(len(h), bool), np.where(early, 4.0, h)),
         pairwise_doubling_months={
             f'{a.model} -> {b.model}': hc.pair_doubling(a.date, a.horizon_seconds, b.date, b.horizon_seconds)
             for a, b in zip(list(m.itertuples())[:-1], list(m.itertuples())[1:])},
-        if_first_point_7_5s=hc.doubling_fit(d, lo)['doubling_months'],
-        if_first_point_4s=hc.doubling_fit(d, floor)['doubling_months'],
         throughput_doubling_months=hc.doubling_fit(d, m['throughput_per_hour'])['doubling_months'],
+        at_80_percent_progress={'π1': at80['π1'], 'π0.7': at80['π0.7'],
+                                'pi1_over_pi0.7': at80['π1'] / at80['π0.7']},
         ratios={'pi1_over_pi0.7': by['π1'] / by['π0.7'],
                 'pi1_over_astra': by['π1'] / by['GPT-6.2 Astra'],
                 'pi1_over_fable': by['π1'] / by['Fable 5.2']},
@@ -118,10 +129,26 @@ def describe(f):
     return out
 
 
-def scaled(df, clock, k):
+def estimated(df):
+    """Rows whose operator time we estimated. ALOHA 2 has no task, so no range."""
+    return (df['duration_clock'] == 'teleop_estimate') & df['time_low'].notna()
+
+
+def with_estimates(df, values):
+    """Doubling time with every estimated operator time replaced by `values`."""
     d = df.copy()
-    d.loc[d['duration_clock'] == clock, 'human_time_seconds'] *= k
+    d.loc[estimated(d), 'human_time_seconds'] = values
     return hc.fit_frontier(hc.frontier(d))['doubling_months']
+
+
+def random_estimates(df, n=2000, seed=0):
+    """Draw every estimate at random from its own low-high range (log-uniform,
+    independently) and refit. Returns the middle 95% of doubling times."""
+    e = df[estimated(df)]
+    lo, hi = np.log(e['time_low'].to_numpy()), np.log(e['time_high'].to_numpy())
+    rng = np.random.default_rng(seed)
+    x = [with_estimates(df, np.exp(rng.uniform(lo, hi))) for _ in range(n)]
+    return [float(q) for q in np.quantile(x, [0.025, 0.5, 0.975])]
 
 
 def retimed(df, system, seconds):
@@ -137,24 +164,70 @@ KITCHEN = 'RT-1 (kitchen tasks with SayCan)'
 
 def reported_frontier(df):
     f = hc.frontier(df)
+    est = df[estimated(df)]
     loo = {f.iloc[i]['system_name']: hc.fit_frontier(f.drop(f.index[i]))['doubling_months']
            for i in range(len(f))}
     out = describe(f)
     out.update(
-        n_estimated=int((f['duration_clock'] == 'person_estimate').sum()),
+        n_estimated=int((f['duration_clock'] == 'teleop_estimate').sum()),
         leave_one_out_range=[min(loo.values()), max(loo.values())], leave_one_out=loo,
         strict=hc.fit_frontier(hc.frontier(df, strict=True)),
-        hand_estimates_x2=scaled(df, 'person_estimate', 2),
-        hand_estimates_x3=scaled(df, 'person_estimate', 3),
-        hand_estimates_half=scaled(df, 'person_estimate', 0.5),
-        kitchen_at_90s=retimed(df, KITCHEN, 90),   # our estimate before Dec 2026
-        kitchen_at_60s=retimed(df, KITCHEN, 60),
-        furniturebench_at_75s=retimed(df, 'FurnitureBench', 75),   # its hours column
+        estimates_all_low=with_estimates(df, est['time_low'].to_numpy()),
+        estimates_all_high=with_estimates(df, est['time_high'].to_numpy()),
+        estimates_random_95=random_estimates(df),
+        measured_times_only=describe(hc.frontier(df, clocks=('teleop_measured',))),
+        kitchen_at_40s=retimed(df, KITCHEN, 40),     # low end of our range
+        kitchen_at_120s=retimed(df, KITCHEN, 120),   # high end
+        kitchen_at_139s=retimed(df, KITCHEN, 139),   # all 9.6 steps at RT-1's 14.5 s
+        dactyl_at_30s=retimed(df, 'OpenAI Dactyl - Block', 30),
+        dactyl_at_60s=retimed(df, 'OpenAI Dactyl - Block', 60),
         without_derived_rates=hc.fit_frontier(hc.frontier(df[~df['system_name'].isin(DERIVED_RATES)])),
         at_70=describe(hc.frontier(df, 70)), at_80=describe(hc.frontier(df, 80)))
     e = hc.eligible(df)
     out['all_eligible_rows'] = hc.fit_frontier(e)
     return out
+
+
+def frontier_stress(df, n=3000, seed=0):
+    """What the one-change-at-a-time checks in reported_frontier() miss.
+
+    shuffled_dates      A running maximum can only rise, so it fits a growth
+                        curve well even when there is no trend. This is the R^2
+                        to expect from the same results in random date order
+                        (orders that give fewer than 4 record points are skipped).
+    one_missed_result   The fit if our search missed a single paper.
+    success_rate_95     Wilson interval on each record point's success rate.
+    """
+    rng = np.random.default_rng(seed)
+    real, e = hc.frontier(df), hc.eligible(df)
+    fitted, r2 = hc.fit_frontier(real), []
+    for _ in range(n):
+        f = hc.frontier(e.assign(date=rng.permutation(e['date'].to_numpy())))
+        if len(f) >= 4:
+            r2.append(hc.fit_frontier(f)['r_squared'])
+    rho = stats.spearmanr(e['date'].astype('int64'), e['human_time_seconds'])
+
+    def missed(when, seconds):
+        d = df.copy()
+        d.loc[len(d)] = real.iloc[-1]
+        d.loc[len(d) - 1, ['date', 'human_time_seconds', 'paper_url', 'success_rate']] = [
+            pd.Timestamp(when), float(seconds), 'hypothetical', 70]
+        return hc.fit_frontier(hc.frontier(d))['doubling_months']
+
+    wilson = {}
+    for r in real.itertuples():
+        ci = stats.binomtest(int(round(r.success_rate / 100 * r.num_trials)),
+                             int(r.num_trials)).proportion_ci(method='wilson')
+        wilson[r.system_name] = [ci.low, ci.high]
+    return dict(
+        shuffled_dates=dict(median_r_squared=float(np.median(r2)), share_with_4_points=len(r2) / n,
+                            share_fitting_as_well=float(np.mean(np.array(r2) >= fitted['r_squared']))),
+        all_eligible_rank_correlation=dict(n=len(e), rho=float(rho[0]), p=float(rho[1])),
+        one_missed_result={f'{s} s in {y}': missed(f'{y}-07-01', s)
+                           for y, s in [(2016, 30), (2017, 30), (2019, 60), (2019, 120), (2021, 120),
+                                        (2023, 120), (2025, 300)]},
+        success_rate_95=wilson,
+        not_clearly_above_50=[k for k, v in wilson.items() if v[0] < 0.5])
 
 
 def clock_check(df):
@@ -178,14 +251,28 @@ def yardstick_gap(suite):
     }
 
 
+def mobile_aloha_curve(pt):
+    """What Mobile ALOHA would give if its 5-trial task counted. Not used: that
+    task is the only one below 50%, and we require 10 trials (criterion 3)."""
+    g = pt[pt['paper_id'] == 'mobile_aloha']
+    s, n = g['human_time_seconds'].to_numpy(float), g['num_trials'].to_numpy(float)
+    k = (g['success_rate'].to_numpy(float) * n / 100).round()
+    h = hc.horizon(*hc.fit_logistic(s, k, n))
+    lo, hi, inf = hc.horizon_interval(s, k, n)
+    return dict(horizon_50_seconds=h, trial_bootstrap_95=[lo, None if np.isinf(hi) else hi],
+                share_without_crossing=inf)
+
+
 def curve_audit(pt):
-    """Can this paper's task table support a success-vs-duration curve?"""
+    """Can this paper's task table support a success-vs-duration curve? Tasks
+    with fewer than 10 trials, or no stated count, are dropped first."""
     out = {}
-    for pid, g in pt.groupby('paper_id', sort=False):
+    for pid, full in pt.groupby('paper_id', sort=False):
+        g = full[full['num_trials'] >= 10]
         s, r = g['human_time_seconds'].astype(float), g['success_rate'].astype(float)
         measured = bool((g['duration_clock'] == 'teleop_measured').all())
         out[pid] = dict(
-            tasks=len(g), clocks=sorted(g['duration_clock'].unique()),
+            tasks=len(full), tasks_with_10_trials=len(g), clocks=sorted(g['duration_clock'].unique()),
             distinct_durations=int(s.nunique()), span=float(s.max() / s.min()),
             crosses_50=bool((r < 50).any() and (r > 50).any()),
             spearman=float(stats.spearmanr(s, r)[0]) if s.nunique() > 1 else None,
@@ -204,8 +291,9 @@ def main():
                      success_type=df['success_type'].value_counts().to_dict()),
         suite_trend=suite_trend(suite), literature_curve=literature_curve(pt),
         second_curve=second_curve(pt),
-        reported_frontier=reported_frontier(df), clock_check=clock_check(df),
+        reported_frontier=reported_frontier(df), frontier_stress=frontier_stress(df), clock_check=clock_check(df),
         yardstick_gap=yardstick_gap(suite), curve_audit=curve_audit(pt),
+        mobile_aloha_if_5_trials_counted=mobile_aloha_curve(pt),
         june_2026_frontier=[dict(system=a, seconds=b, outcome=c) for a, b, c in JUNE_2026_FRONTIER])
     path = os.path.join(hc.DATA_DIR, 'analysis_results.json')
     with open(path, 'w', encoding='utf-8') as fh:

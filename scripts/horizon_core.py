@@ -13,17 +13,20 @@ Two different quantities live in this project and must not be mixed:
       published record. It is a maximum over tasks authors chose to train on
       and report, so it is NOT an estimate of any system's horizon.
 
-Durations are only comparable on a shared clock. `duration_clock` says what
-each number measures:
+Durations are only comparable on a shared clock. Ours is OPERATOR TIME: how long
+a person takes to do the task by driving a robot (pi-1's definition), not with
+their own hands. `duration_clock` says what each number measures:
 
-  person_estimate   our estimate of a person doing the task by hand
-  teleop_measured   measured human teleoperation time (pi-1's definition)
-  person_measured   the authors timed a person; by hand or teleop not stated
+  teleop_measured   operator time, measured
+  teleop_estimate   operator time, our estimate from measured operator times on
+                    similar tasks (data/operator_times.csv)
   deadline          the evaluation's timeout / success deadline
   robot_runtime     how long the robot took
   unstated          the paper gives a duration without saying what it measures
 
-Only the first three time a person. They are the PERSON_CLOCKS.
+Only the first two are operator time. They are the OPERATOR_CLOCKS.
+`human_time_seconds` is the column's original name; it holds operator time on
+those rows and whatever `duration_clock` says on the rest.
 """
 
 import os
@@ -36,7 +39,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DATA_DIR = os.path.join(ROOT, 'data')
 FIGURES_DIR = os.path.join(ROOT, 'figures')
 
-PERSON_CLOCKS = ('person_estimate', 'teleop_measured', 'person_measured')
+OPERATOR_CLOCKS = ('teleop_measured', 'teleop_estimate')
 EPOCH = pd.Timestamp('2015-01-01')
 
 
@@ -61,7 +64,7 @@ def load_suite():
 
 # ------------------------------------------------------- reported frontier
 
-def eligible(df, threshold=50, clocks=PERSON_CLOCKS):
+def eligible(df, threshold=50, clocks=OPERATOR_CLOCKS):
     out = df[(df['success_rate'] >= threshold)
              & (df['sim_or_real'] == 'real')
              & (df['num_trials'] >= 10)        # blank = not stated = not eligible
@@ -71,7 +74,7 @@ def eligible(df, threshold=50, clocks=PERSON_CLOCKS):
     return out
 
 
-def frontier(df, threshold=50, clocks=PERSON_CLOCKS, strict=False):
+def frontier(df, threshold=50, clocks=OPERATOR_CLOCKS, strict=False):
     """Running-max envelope, at most one point per paper (its longest task).
 
     clocks=None admits every clock (the pre-December-2026 behaviour).
@@ -136,7 +139,8 @@ def horizon(a, b, p=0.5):
     """Duration where the fitted curve crosses p, or None if it never falls."""
     if b >= -1e-6:
         return None
-    return float(np.exp((np.log(p / (1 - p)) - a) / b))
+    with np.errstate(over='ignore'):      # a nearly flat curve crosses at infinity
+        return float(np.exp((np.log(p / (1 - p)) - a) / b))
 
 
 def horizon_interval(seconds, successes, trials, p=0.5, n_boot=2000, seed=0):

@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-16T09:12:11.692966</dc:date>
+    <dc:date>2026-12-16T09:46:51.034505</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -80,7 +80,7 @@ z
      <g id="line2d_7">
       <path d="M 48.935312 332.627346 
 L 551.135313 332.627346 
-" clip-path="url(#p64003cc134)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#p5599f56201)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_8"/>
      <g id="text_7">
@@ -91,7 +91,7 @@ L 551.135313 332.627346
      <g id="line2d_9">
       <path d="M 48.935312 265.609798 
 L 551.135313 265.609798 
-" clip-path="url(#p64003cc134)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#p5599f56201)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_10"/>
      <g id="text_8">
@@ -102,7 +102,7 @@ L 551.135313 265.609798
      <g id="line2d_11">
       <path d="M 48.935312 195.319925 
 L 551.135313 195.319925 
-" clip-path="url(#p64003cc134)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#p5599f56201)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_12"/>
      <g id="text_9">
@@ -113,7 +113,7 @@ L 551.135313 195.319925
      <g id="line2d_13">
       <path d="M 48.935312 125.030053 
 L 551.135313 125.030053 
-" clip-path="url(#p64003cc134)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#p5599f56201)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_14"/>
      <g id="text_10">
@@ -124,7 +124,7 @@ L 551.135313 125.030053
      <g id="line2d_15">
       <path d="M 48.935312 58.012504 
 L 551.135313 58.012504 
-" clip-path="url(#p64003cc134)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#p5599f56201)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_16"/>
      <g id="text_11">
@@ -133,36 +133,32 @@ L 551.135313 58.012504
     </g>
    </g>
    <g id="line2d_17">
-    <path d="M 56.661466 332.627346 
-L 101.730697 332.627346 
-L 101.730697 332.627346 
-L 155.228459 332.627346 
-L 155.228459 332.627346 
-L 159.091536 332.627346 
-L 159.091536 286.168267 
-L 212.589299 286.168267 
-L 212.589299 230.464861 
-L 346.041047 230.464861 
-L 346.041047 230.464861 
-L 364.771117 230.464861 
-L 364.771117 219.831312 
-L 391.344403 219.831312 
-L 391.344403 209.906392 
-L 396.261047 209.906392 
-L 396.261047 195.319925 
-L 441.44734 195.319925 
+    <path d="M 56.661466 304.252909 
+L 101.730697 304.252909 
+L 101.730697 304.252909 
+L 155.228459 304.252909 
+L 155.228459 304.252909 
+L 159.091536 304.252909 
+L 159.091536 209.906392 
+L 212.589299 209.906392 
+L 212.589299 195.319925 
+L 346.041047 195.319925 
+L 346.041047 177.659583 
+L 441.44734 177.659583 
 L 441.44734 156.116549 
 L 471.298389 156.116549 
 L 471.298389 156.116549 
-" clip-path="url(#p64003cc134)" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p5599f56201)" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_18">
-    <path d="M 446.832236 297.48241 
+    <path d="M 426.580347 302.824549 
+L 446.832236 297.48241 
+L 471.298389 240.733535 
 L 488.85783 217.162094 
 L 517.421187 97.507794 
-" clip-path="url(#p64003cc134)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p5599f56201)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: round"/>
     <defs>
-     <path id="m9981e82ccb" d="M 0 4 
+     <path id="mb3c90f89f3" d="M 0 4 
 C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
 C 3.578535 2.078319 4 1.060812 4 0 
 C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
@@ -174,10 +170,12 @@ C -2.078319 3.578535 -1.060812 4 0 4
 z
 " style="stroke: #ffffff; stroke-width: 1.5"/>
     </defs>
-    <g clip-path="url(#p64003cc134)">
-     <use xlink:href="#m9981e82ccb" x="446.832236" y="297.48241" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#m9981e82ccb" x="488.85783" y="217.162094" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#m9981e82ccb" x="517.421187" y="97.507794" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    <g clip-path="url(#p5599f56201)">
+     <use xlink:href="#mb3c90f89f3" x="426.580347" y="302.824549" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#mb3c90f89f3" x="446.832236" y="297.48241" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#mb3c90f89f3" x="471.298389" y="240.733535" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#mb3c90f89f3" x="488.85783" y="217.162094" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#mb3c90f89f3" x="517.421187" y="97.507794" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
     </g>
    </g>
    <g id="patch_3">
@@ -186,36 +184,37 @@ L 551.135313 347.213812
 " style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_12">
-    <text style="fill: #191919; font: 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="456.832236" y="301.48241" transform="rotate(-0 456.832236 301.48241)">π0.5  8s</text>
+    <text style="fill: #191919; font: 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="416.580347" y="306.824549" transform="rotate(-0 416.580347 306.824549)">π0  7s</text>
    </g>
    <g id="text_13">
-    <text style="fill: #191919; font: 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="498.85783" y="221.162094" transform="rotate(-0 498.85783 221.162094)">π0.7  39s</text>
+    <text style="fill: #191919; font: 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="456.832236" y="301.48241" transform="rotate(-0 456.832236 301.48241)">π0.5  8s</text>
    </g>
    <g id="text_14">
-    <text style="fill: #191919; font: 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="527.421187" y="101.507794" transform="rotate(-0 527.421187 101.507794)">π1  6m53s</text>
+    <text style="fill: #191919; font: 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="481.298389" y="244.733535" transform="rotate(-0 481.298389 244.733535)">π0.6  24s</text>
    </g>
    <g id="text_15">
-    <text style="fill: #191919; font: 700 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="217.974194" y="144.028294" transform="rotate(-0 217.974194 144.028294)">Longest single task any paper reports</text>
+    <text style="fill: #191919; font: 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="498.85783" y="221.162094" transform="rotate(-0 498.85783 221.162094)">π0.7  39s</text>
    </g>
    <g id="text_16">
-    <text style="fill: #191919; font: 700 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(299.294742 322.417452)">Horizon of one model</text>
-    <text style="fill: #191919; font: 700 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(293.750055 334.735046)">on a shared task suite</text>
-   </g>
-   <g id="patch_4">
-    <path d="M 434.065331 319.609232 
-Q 438.697398 312.067189 443.329465 304.525145 
-" style="fill: none; stroke: #666666; stroke-width: 0.8; stroke-linecap: round"/>
+    <text style="fill: #191919; font: 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="527.421187" y="101.507794" transform="rotate(-0 527.421187 101.507794)">π1  6m53s</text>
    </g>
    <g id="text_17">
-    <text style="fill: #666666; font: 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="48.935312" y="37.359652" transform="rotate(-0 48.935312 37.359652)">Task duration at the 50% mark, in human time (log scale)</text>
+    <text style="fill: #191919; font: 700 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="217.974194" y="144.028294" transform="rotate(-0 217.974194 144.028294)">Longest single task any paper reports</text>
    </g>
    <g id="text_18">
+    <text style="fill: #191919; font: 700 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(316.971246 319.214066)">Horizon of one model</text>
+    <text style="fill: #191919; font: 700 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(311.426558 331.53166)">on a shared task suite</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #666666; font: 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="48.935312" y="37.359652" transform="rotate(-0 48.935312 37.359652)">Task duration at the 50% mark, in operator time (log scale)</text>
+   </g>
+   <g id="text_20">
     <text style="fill: #191919; font: 700 14px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="48.935312" y="17.837812" transform="rotate(-0 48.935312 17.837812)">Longest reported task and measured horizon are different things</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p64003cc134">
+  <clipPath id="p5599f56201">
    <rect x="48.935312" y="47.837812" width="502.2" height="299.376"/>
   </clipPath>
  </defs>

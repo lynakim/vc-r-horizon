@@ -1,0 +1,23 @@
+ref,task,seconds,p10,p90,demonstrations,kind,source,url,notes
+rt1_all,"One short instruction, all types",14.5,7.3,22.7,87212,dataset,RT-1 (2212.06817),https://huggingface.co/datasets/IPEC-COMMUNITY/fractal20220817_data_lerobot,Public part of the RT-1 data
+rt1_pick,Pick up one object,7.7,5.0,10.7,10406,dataset,RT-1 (2212.06817),https://huggingface.co/datasets/IPEC-COMMUNITY/fractal20220817_data_lerobot,
+rt1_place,Pick one object and place it,17.1,9.3,25.3,20646,dataset,RT-1 (2212.06817),https://huggingface.co/datasets/IPEC-COMMUNITY/fractal20220817_data_lerobot,Many start inside a drawer or bowl
+bcz_pick,Pick up one object,10.8,5.8,20.1,1811,dataset,BC-Z (2202.02005),https://huggingface.co/datasets/IPEC-COMMUNITY/bc_z_lerobot,
+bcz_place,Pick one object and place it,14.2,4.5,20.1,24919,dataset,BC-Z (2202.02005),https://huggingface.co/datasets/IPEC-COMMUNITY/bc_z_lerobot,
+bridge_all,"One short instruction, all types",7.1,4.2,9.4,53192,dataset,BridgeData V2 (2308.12952),https://huggingface.co/datasets/IPEC-COMMUNITY/bridge_orig_lerobot,"About 16% of the dataset is scripted, not teleoperated"
+bridge_pick,Pick up one object,3.7,2.0,5.2,515,dataset,BridgeData V2 (2308.12952),https://huggingface.co/datasets/IPEC-COMMUNITY/bridge_orig_lerobot,
+bridge_place,Pick one object and place it,6.6,4.2,9.2,22273,dataset,BridgeData V2 (2308.12952),https://huggingface.co/datasets/IPEC-COMMUNITY/bridge_orig_lerobot,
+ur5_place,Pick one object and place it,20.8,17.8,24.0,672,dataset,Berkeley UR5 dataset,https://huggingface.co/datasets/IPEC-COMMUNITY/berkeley_autolab_ur5_lerobot,Same arm family as Form2Fit
+wipe_wine,Wipe up spilled wine,26.0,26.0,26.0,50,dataset,Mobile ALOHA (2401.02117),https://huggingface.co/datasets/lerobot/aloha_mobile_wipe_wine,Fixed-length recordings
+rinse_pan,Rinse a pan and rack it,22.0,22.0,22.0,50,dataset,Mobile ALOHA (2401.02117),https://huggingface.co/datasets/lerobot/aloha_mobile_wash_pan,Fixed-length recordings
+cabinet,Put a pot in a cabinet,30.0,30.0,30.0,85,dataset,Mobile ALOHA (2401.02117),https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet,Fixed-length recordings
+push_chairs,Push in chairs,40.0,40.0,40.0,55,dataset,Mobile ALOHA (2401.02117),https://huggingface.co/datasets/lerobot/aloha_mobile_chair,Fixed-length recordings
+elevator,Call and enter an elevator,45.0,45.0,45.0,20,dataset,Mobile ALOHA (2401.02117),https://huggingface.co/datasets/lerobot/aloha_mobile_elevator,"Fixed-length recordings. The first 45 s of 170 s recordings, which is what the policy was trained on"
+cook_shrimp,Cook a shrimp,75.0,75.0,75.0,18,dataset,Mobile ALOHA (2401.02117),https://huggingface.co/datasets/lerobot/aloha_mobile_shrimp,Fixed-length recordings
+one_leg,Attach one leg to a table top,41.3,32.4,51.1,2500,dataset,FurnitureBench (2305.12821),https://huggingface.co/datasets/IPEC-COMMUNITY/furniture_bench_dataset_lerobot,All randomness levels; the paper gives 37 s for low randomness
+battery,Slot a battery,12.0,12.0,12.0,49,dataset,ACT / ALOHA (2304.13705),https://huggingface.co/datasets/lerobot/aloha_static_battery,Fixed-length recordings
+rotate_holodex,Rotate an object 90 degrees in a robot hand,30,,,,paper,"Holo-Dex (2210.06463), Table I",https://arxiv.org/abs/2210.06463,Expert operator; new users 125 s
+rotate_dime,Rotate an object 90 degrees in a robot hand,60,,,,paper,"DIME, as timed in Holo-Dex Table I",https://arxiv.org/abs/2210.06463,Expert operator. The DIME paper itself says 150 s
+rotate_dexpilot,"Pick up a brick, rotate it 180 degrees in hand, put it down",47,,,6,paper,"DexPilot (1910.03135), completion-time table",https://arxiv.org/abs/1910.03135,"Mean of two pilots (58 s and 36 s), successful trials only"
+pour,Pour from a bottle into a cup,14.9,,,,paper,"BiDex (2411.13677), Table 1",https://arxiv.org/abs/2411.13677,Unit not printed; read as seconds
+high_five,Drive to a person and high-five,40,,,,paper,"Mobile ALOHA code, constants.py",https://github.com/MarkFzp/mobile-aloha,"Recording length: 2,000 steps at 50 per second"

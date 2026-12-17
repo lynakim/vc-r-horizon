@@ -10,10 +10,11 @@ We spent this year collecting the first kind: 49 results from 39 sources, 2016 t
 
 **The short version**
 
-- On the one suite that measures it across several models, the robot task horizon went from **8 seconds to 6m53s in 20 months**. That is a doubling every 3.6 months, from three models, tested by the company that built them.
-- The longest single task any paper in our data reports at 50% or better has grown much more slowly. It doubled about **every two years** (17 to 26 months, depending on the checks) and reached 130 seconds in 2025.
+- On the one suite that measures it across several models, the robot task horizon went from **about 7 seconds to 6m53s in just over two years**. That is a doubling every 4.4 months, from five models, tested by the company that built them and scored on steps completed, not finished tasks.
+- The longest single task any paper in our data reports at 50% or better has grown much more slowly. It reached 130 seconds in 2025, doubling about **every two years**. Treat that rate as rough: our checks run from 17 to 36 months, six of the seven task times behind it are our own estimates, and a record can only go up, so a rising line doesn't prove steady growth.
 - Those two rates measure different things. Neither one corrects the other.
-- Every passing result in our data longer than 130 seconds is a time limit, a robot run time, or a duration the paper doesn't define. None is stated in human time.
+- Every passing result in our data longer than 130 seconds is a time limit, a robot run time, or a duration the paper doesn't define. None is the time a person needs to do the task by operating the robot, which is the clock we use throughout.
+- If each mark kept its current pace on that suite, robots would get **halfway through half-hour tasks by late 2027**, but 80% of the way through them not until about 2030. That is a scenario, not a forecast.
 
 ## Why one impressive task isn't a measure of progress
 
@@ -49,7 +50,7 @@ The example also shows three choices that move the answer:
 
 **What counts as success.** We counted only finished tasks. Count the share of steps completed instead, and the robot got through somewhere between 63% and 87% of even the longest job. (The researchers reset the robot after a failed step, so we can only bound it.) By that measure the curve never reaches 50% in the range tested. It's the same robot and the same trials, but the horizon goes from 2m25s to "somewhere past 3m30s."
 
-**Which clock you use.** These times come from a person operating the robot, which is generally slower than a person using their hands.
+**Which clock you use.** These times come from a person operating the robot, which is slower than using their hands. RT-1's authors timed people at 2 to 4 seconds on its short instructions. Operators driving the robot averaged 14.5 seconds in the demonstrations they released. Physical Intelligence uses operator time too, so we use it for every duration in our data, including the ones we had to estimate.
 
 **Which tasks you include.** This robot was trained on roughly 100 to 140 demonstrations of each of these five jobs. Its horizon is a specialist's. It says nothing about a sixth job.
 
@@ -59,71 +60,81 @@ The example also shows three choices that move the answer:
 
 | Model | Date | 50% horizon | Successes per hour |
 |---|---|---|---|
+| π0 | Oct 2024 | about 7 s † | 2.1 † |
 | π0.5 | Apr 2025 | 8 s | 3.3 |
+| π0.6 | Nov 2025 | about 24 s † | 5.5 † |
 | π0.7 | Apr 2026 | 39 s | 9.9 |
 | π1 | Dec 2026 | 6m53s | 30.6 |
 | *Fable 5.2 (general-purpose model driving the robot)* | | 20 s | 2.3 |
 | *GPT-6.2 Astra (general-purpose model driving the robot)* | | 32 s | 4.6 |
 
+*† The paper plots these models but doesn't print their numbers, so we measured them from its Figure 7. The same method returns all seven horizons the paper does print to within 2%.*
+
 ![Reported frontier and measured horizon over time](../figures/main_horizon_plot.png)
-*Figure 2: Blue is the horizon of each Physical Intelligence model on one shared suite, scored by steps completed. Orange is the longest single task at 50% or better in our literature data, all of it whole-task success or a rate per attempt, with most durations estimated by us. They share an axis but not a definition, so compare their shapes and not their heights. Our literature search ends in November 2025.*
+*Figure 2: Blue is the horizon of each Physical Intelligence model on one shared suite, scored by steps completed. Orange is the longest single task at 50% or better in our literature data, all of it whole-task success or a rate per attempt, with most durations estimated by us. Both use operator time, but they define success differently, so compare their shapes and not their heights. Our literature search ends in November 2025.*
 
-The fit through the three robot models doubles every 3.6 months. We'd hold that loosely:
+A fit through the five released models doubles every **4.4 months**. It matches the dashed trend line in the paper's own chart, which the paper leaves unlabeled. We'd hold it loosely:
 
-- **It rests on three points.** The standard 95% interval on the growth rate is wide enough to include zero. The order of the models is clear, but the speed isn't.
-- **The pace isn't steady.** The first gap implies doubling every 5.2 months, the second every 2.4.
-- **The starting point sits on the floor.** π0.5's 8 seconds is also the length of the shortest task in the suite, so its true horizon is poorly pinned down.
-- **One company built the models, wrote the suite, and ran the tests.** We know of no outside repeat. The paper doesn't give intervals or say what kind of curve it fitted.
+- **It leans on π1.** Leave π1 out and the doubling time is 6.6 months. With only five points, the standard 95% interval runs from about 3 to 11 months.
+- **The pace isn't steady.** π0 to π0.5 barely moved. The three gaps since then imply doubling every 4.3, 7.3 and 2.4 months.
+- **The first two points sit on the floor.** π0 and π0.5 come out at about 7 and 8 seconds, and the shortest task in the suite is 8 seconds. Neither horizon is well pinned down, and their error bars overlap.
+- **One company built the models, wrote the suite, and ran the tests.** We know of no outside repeat. The chart has error bars (π1's runs from about 5 to 10 minutes), but the paper doesn't say what they represent.
 - **Its long tasks are also its least familiar ones.** About half of the shortest quarter of tasks resemble something in the training data. Almost none of the longest half do. So the curve mixes the effect of length with the effect of novelty.
 
-It is tempting to set 3.6 months beside METR's figures for language-model agents (about 6.2 months over all models, 4.2 since 2023) and say robots are catching up. The numbers don't support that. METR times people doing the work directly and counts only finished tasks. Physical Intelligence times people operating a robot and gives credit for partial progress. As the BEHAVIOR example showed, that second choice alone can move a horizon past the end of the chart.
+**The headline number also depends on the 50% bar.** Ask for 80% of the steps instead of half, and π1's horizon falls from 6m53s to about 24 seconds. Its lead over π0.7 shrinks from about 10 times to about 3. We read both 80% figures off the paper's fitted curves. π0.7's, at 7 seconds, is just below the shortest task tested, so treat the 3 as rough.
+
+It is tempting to set 4.4 months beside METR's figures for language-model agents (about 6.2 months over all models, 4.2 since 2023) and say robots are keeping pace. The numbers don't support that. METR times people doing the work directly and counts only finished tasks. Physical Intelligence times people operating a robot and gives credit for partial progress. As the BEHAVIOR example showed, that second choice alone can move a horizon past the end of the chart.
 
 ## What ten years of papers can tell us
 
-We know of no suite like this for earlier robot models, so for the years before 2025 the literature is what there is. We looked for papers that would let us draw the curve ourselves. Of the six multi-task papers whose results we transcribed task by task, two work. BEHAVIOR is the better one. The other, [Implicit Behavioral Cloning](https://arxiv.org/abs/2109.00137) (2021), gives a 50% horizon of about 44 seconds. But three of its four tasks take around 20 seconds, so that answer rests almost entirely on the fourth. The remaining four papers give time limits instead of human times, or human times for two tasks at most.
+We know of no suite like this for earlier robot models, so for the years before π0 the literature is what there is. We looked for papers that would let us draw the curve ourselves. Of the six multi-task papers whose results we transcribed task by task, two work. BEHAVIOR is the better one. The other, [Implicit Behavioral Cloning](https://arxiv.org/abs/2109.00137) (2021), gives a 50% horizon of about 44 seconds. But three of its four tasks take around 20 seconds, so that answer rests almost entirely on the fourth. Of the other four, two give only time limits and one gives a duration for a single task. The last, Mobile ALOHA, has operator times for all seven of its tasks, but only one falls below 50%, and the robot tried that one five times.
 
 It would be a mistake to join those two horizons into a trend. The robots, the tasks and the scoring are all different, which is the problem a shared suite solves.
 
 What the literature does support is a simpler record: **the longest single task any paper reports at 50% or better.** We call it the *reported frontier*. It describes what has been published. It is not the horizon of any robot, because each point is a different machine on a task its authors picked.
 
-To qualify, a result needs a real robot running on its own, at least 10 trials, a documented test, and a duration in human time. Ten results set or tied the record:
+To qualify, a result needs a real robot running on its own, at least 10 trials, a documented test, and a duration in operator time. Seven results set or tied the record:
 
-| Date | System | Task | Human time | Success |
+| Date | System | Task | Operator time | Success |
 |---|---|---|---|---|
-| Mar 2016 | Levine et al. | Grasp an unseen object | 4 s (est.) | 80% |
-| Mar 2017 | Dex-Net 2.0 | Grasp awkward known objects | 4 s (est.) | 93% |
-| Jun 2018 | QT-Opt | Grasp unseen objects | 4 s (est.) | 96% |
-| Jul 2018 | Dactyl | Rotate a block in hand | 10 s (est.) | 100% |
-| Oct 2019 | Form2Fit | Assemble a four-part kit | 30 s (est.) | 76% ᵃ |
-| Dec 2022 | RT-1 with SayCan | Multi-step kitchen requests | 30 s (est.) ᵇ | 67% |
-| May 2023 | FurnitureBench | Attach one leg to a table top | 37 s ᶜ | at least 60% ᵃ |
-| Jan 2024 | Mobile ALOHA | Call and enter an elevator | 45 s (est.) | 95% |
-| Feb 2024 | UMI | Wash a dish, seven steps | 60 s (est.) | 70% |
+| Mar 2016 | Levine et al. | Grasp an unseen object | 7 s (est.) | 80% |
+| Mar 2017 | Dex-Net 2.0 | Grasp awkward known objects | 7 s (est.) | 93% |
+| Jun 2018 | QT-Opt | Grasp unseen objects | 7 s (est.) | 96% |
+| Jul 2018 | Dactyl | Rotate a block in hand | 45 s (est.) ᵃ | 100% |
+| Oct 2019 | Form2Fit | Assemble a four-part kit | 60 s (est.) | 76% ᵇ |
+| Dec 2022 | RT-1 with SayCan | Multi-step kitchen requests | 85 s (est.) ᶜ | 67% |
 | Mar 2025 | BEHAVIOR Robot Suite | Take the trash outside | 130 s | 53% |
 
-*(est.) = our estimate; the paper gives no human time. ᵃ Our calculation from numbers in the paper, which doesn't print this rate. For Form2Fit we multiplied the success rates of the four parts. For FurnitureBench we worked back from the average number of steps completed. ᵇ See below. ᶜ From the length of the human demonstrations at the stated 10 steps per second. Another column in the same table implies about 75 s.*
+*(est.) = our estimate; the paper gives no operator time. ᵃ We found no operator data for this robot hand. On three later systems, expert operators took 30 to 60 seconds to turn an object in a robot's fingers. ᵇ Our calculation: we multiplied the success rates of the four parts, because the paper doesn't print a rate for the whole kit. ᶜ See below.*
 
-The record doubles every **23 months** (R² 0.89, ten points). These are the checks we ran on it:
+**How we estimated.** We looked up how long operators take on similar tasks and built each estimate from those. Picking up one object takes about 7 seconds, the average of three public datasets. Picking one up and placing it takes about 15, the average of four. Every estimate has a low and a high end, taken from the spread between sources. The measurements are in `data/operator_times.csv`.
+
+The record doubles every **24 months**, fitted through seven points. The fit looks respectable (R² 0.74), but that isn't evidence of steady growth. A record can only go up, so almost any list of results gives a rising line. We shuffled the dates at random 3,000 times, and of the orders that gave at least four record points, 70% fit as well as the real one or better.
+
+These are the checks we ran on the 24 months:
 
 | If we… | Doubling time |
 |---|---|
-| Drop any one point | 22 to 25 months |
-| Count only results that beat the record, not ties | 26 |
-| Double all our time estimates | 25 |
-| Halve all our time estimates | 17 |
-| Raise the bar to 70% or 80% success | 25 to 26 |
-| Leave out the two rates we calculated | 22 |
-| Use FurnitureBench's other implied time, 75 s | 21 |
+| Drop any one point | 20 to 26 months |
+| Count only results that beat the record, not ties | 29 |
+| Put all our estimates at their low end | 24 |
+| Put all our estimates at their high end | 28 |
+| Pick each estimate at random within its range | 22 to 36 (95% of draws) |
+| Use only measured operator times (four points) | 17 |
+| Raise the bar to 70% or 80% success | 34 to 36 |
+| Leave out the one rate we calculated | 24 |
 
-"About every two years" is a fair summary, as long as you remember that eight of the ten durations are our own estimates.
+"About every two years" is a fair summary of the central figure, but the checks run from 17 to 36 months, and six of the seven durations are our own estimates.
 
-**One estimate matters more than the others.** RT-1's kitchen requests, such as "bring me two sodas," come with no duration. The paper does say that people did its single-step instructions in 2 to 4 seconds, that each step of a kitchen request is about the same size, and that a request averages 9.6 steps. That works out to 19 to 38 seconds, so we use 30. Our own earlier guess for these tasks was 90. Put 90 back and the doubling time drops to 18.5 months. A stopwatch and a kitchen would settle it.
+**One estimate matters more than the others.** RT-1's kitchen requests, such as "bring me two sodas," come with no duration. The paper says a request averages 9.6 steps, and its example repeats four of them for each object: find it, pick it up, bring it, put it down. That makes about 2.4 objects per request. Allow 15 seconds to pick and place each one, plus two drives of about 10 seconds (our guess), and a request takes 85 seconds. Anything from 40 to 120 is plausible, and across that range the doubling time only moves between 27 and 23 months.
 
-The record isn't a smooth climb. In our data it goes from single grasps to short tabletop assembly by 2019, then sits at about half a minute for more than three years. It starts moving again in 2023, and every record since then comes from a policy trained on human demonstrations.
+It could also be longer. If every step took as long as RT-1's average demonstration, 14.5 seconds, a request would take 139. That would beat BEHAVIOR's 130, leave 2025 without a new record, and cut the doubling time to 17 months. Timing an operator on those 15 requests would settle it.
+
+The record isn't a smooth climb. In our data it jumps from single grasps to turning a block in hand in 2018 and a four-part kit in 2019. It has moved only twice since, in late 2022 and in March 2025. Both of those robots learned from human demonstrations.
 
 ### Where the five-minute results went
 
-You may have expected longer tasks in that table. Laundry alone offers 5 minutes for π0 in 2024, more than 8 for π\*0.6 in 2025, and 26 for π1 this month. Those are real results, but none of the durations is human time.
+You may have expected longer tasks in that table. Laundry alone offers 5 minutes for π0 in 2024, more than 8 for π\*0.6 in 2025, and 26 for π1 this month. Those are real results, but none of the durations is operator time.
 
 | Result | Duration | What the duration is |
 |---|---|---|
@@ -137,9 +148,9 @@ You may have expected longer tasks in that table. Laundry alone offers 5 minutes
 A time limit tells you when the researchers would have stopped the robot. It can be far from how long the job takes. ALOHA Unleashed allowed 80 seconds for its easier shirt task, and a typical human operator did it in about 29.
 
 ![Reported frontier with and without non-human clocks](../figures/frontier_by_clock.png)
-*Figure 3: The reported frontier in human time only (orange), and the same rule with time limits, robot run times and undefined durations let in (green).*
+*Figure 3: The reported frontier in operator time only (orange), and the same rule with time limits, robot run times and undefined durations let in (green).*
 
-Mixing the clocks makes the record look 12 times longer: 26 minutes instead of 130 seconds. It also makes growth look faster, doubling every 17 months instead of 23. Anyone charting robot progress from headline durations will run into this. We did, in an earlier version of this analysis.
+Mixing the clocks makes the record look 12 times longer: 26 minutes instead of 130 seconds. It also makes growth look faster, doubling every 18 months instead of 24. Anyone charting robot progress from headline durations will run into this. We did, in an earlier version of this analysis.
 
 ## One model, two rulers
 
@@ -168,12 +179,27 @@ The second ruler tells you whether the next job will need another round of data 
 
 ## Limits of this analysis
 
-1. **We ran no robots.** Every result here is someone else's, re-read and re-sorted by us.
-2. **Papers report what worked.** Failed attempts at long tasks rarely get published, so the reported frontier is flattered.
-3. **Our human times are mostly estimates.** Of the 49 rows, 23 use our own estimate and 12 use a time the authors measured on people. The other 14 have no confirmed human time and stay off the frontier. On a kitchen task, two careful people could easily differ by a factor of two.
-4. **An AI model did the checking.** This month Claude re-read every source against our records. No person has repeated that work. It was needed: of the 47 rows in our June version, it changed a success rate, trial count or duration in 24 and removed 2. Five rates still can't be confirmed from the text, mostly because they appear only in a chart. The dataset marks them, and none is in the record table above.
-5. **We have probably missed papers.** Our search was targeted, not exhaustive. We started from well-known systems, then looked for specific gaps, and we didn't record our search terms or how many papers we screened. A longer result in human time may exist in any year, and finding one could move the 23-month figure. 2026 is especially thin: the search stops in November 2025, and the only later entries are π1 and a 2026 update to an older paper.
-6. **A horizon isn't usefulness.** Getting halfway on a seven-minute task is not seven minutes of dependable work. Duration also says nothing about speed, safety, or how a robot recovers from its own mistakes.
+The first two limit what this post can claim at all. The rest limit how precise it is.
+
+1. **We don't have the number most people want.** That number is how long a task a robot can *finish*, reliably, measured on a human clock. π1's suite comes closest, but it scores the share of steps completed, and the company that built the models also wrote the tasks and ran the tests. Our literature record counts finished tasks, but only one hand-picked task per paper. We know of no finished-task horizon measured across several generations of robot model. Our [sweep of 305 benchmark families](../v2/landscape/landscape_synthesis.md), which closed in September, before π1, found none with the data to calculate one.
+2. **The record's growth rate is weak evidence.** As shown above, most random date orders fit as well as the real one, and the rate runs from 17 to 36 months depending on the success bar and the task times. Later papers do tend to report longer tasks, so something is rising. We can't say how fast.
+3. **Most of the record's times are our estimates.** Six of the seven are. We built them from measured operator times on similar tasks, but for the same kind of task those sources disagree by about a factor of three. Our range is 40 to 120 seconds for RT-1's kitchen requests and 26 to 83 for Form2Fit's kit. Across all 49 rows, 21 use our estimate, 13 use a measured operator time, and 15 have no operator time and stay off the record.
+4. **Two of the passes are thin.** The current record, 130 seconds, rests on 8 successes in 15 tries. With so few tries, the robot's true success rate could be anywhere from 30% to 75%. RT-1's 10 in 15 could be 42% to 85%.
+5. **We have probably missed papers, and failures rarely get published.** Our search was targeted, not exhaustive. We didn't record our search terms or how many papers we screened, and the search stops in November 2025. One missed paper can matter: a single 30-second result from 2016 would move the rate from 24 months to 34.
+6. **No person has checked the data.** We ran no robots, so every result here is copied from someone else's paper, and Claude did the checking. Of the 47 rows in our June version, it changed a success rate, trial count or duration in 24 and removed 2. Five rates still can't be confirmed from the papers' text. The dataset marks them, and none is in the record table above.
+7. **A horizon isn't difficulty or usefulness.** In π1's suite the long tasks are also the unfamiliar ones, so length and novelty can't be separated. Getting halfway through a seven-minute task is not seven minutes of dependable work. And duration says nothing about speed, safety, or how a robot recovers from its own mistakes.
+
+## Next steps
+
+Each of these answers a limit above. The first should happen before anyone cites our numbers. The second matters most.
+
+1. **Have a person check the record.** Someone re-reads the sources for the seven record results and the five unconfirmed rates. *(Limit 6)*
+2. **Get finished-task scores for the π1 trials.** Those trials were scored by the share of steps completed, so whether each one finished should already be known. We'd like Physical Intelligence to publish that for each task. It would give the first finished-task horizon we know of across several robot models, without running a robot again. *(Limit 1)*
+3. **Replace our estimates with measured times.** Use the authors' own operator recordings where they exist, and time an operator on a similar robot where they don't. RT-1's kitchen requests come first, because that one estimate matters more than the others. *(Limit 3)*
+4. **Redo the search with the rules written first.** Fix the search terms and inclusion rules in advance, count everything screened, record the failures we find, and run it through 2026. Carry the uncertainty from small trial counts into the result. *(Limits 4 and 5)*
+5. **Then decide whether the growth rate survives.** If it still moves this much after steps 3 and 4, the record should be published as a list of results with no rate attached. *(Limit 2)*
+
+None of this changes the fact that one company is grading its own models. That takes someone outside it, which is part of what the next section asks for.
 
 ## On the future of robot eval
 
@@ -201,9 +227,43 @@ Even a good horizon benchmark would miss much of what makes a robot useful in so
 
 If you're a researcher with a multi-lab proposal, a foundation or agency interested in tracking robot capability, or a lab willing to have its models tested by someone else, we'd like to hear from you. The first version doesn't have to be perfect. It has to exist.
 
+## If the trend holds
+
+Five models from one company can't carry a forecast. They can carry a conditional: if the pace holds, what would follow? We project two years ahead, because the record itself is only 25 months long. Where a date below falls later than that, read it as "not soon."
+
+Each row starts from π1's 6m53s and changes only the doubling time.
+
+| If the horizon doubles every… | Where that pace comes from | Dec 2027 | Dec 2028 | Passes 32 minutes |
+|---|---|---|---|---|
+| 4.4 months | All five models | 45 min | 5 hours | Oct 2027 |
+| 6.6 months | The same models without π1 | 24 min | 1h26m | Mar 2028 |
+| 10.7 months | Slow end of the 95% interval | 15 min | 33 min | Dec 2028 |
+| About 2 years | The pace of the published record | 10 min | 14 min | 2031 |
+
+![Two-year projection of the 50% and 80% marks](../figures/horizon_projection.png)
+*Figure 4: The horizon at 50% of steps (blue) and at 80% (pink), with each projected two years. The 80% values are read off the π1 paper's fitted curves. Before π1 they all fall below the shortest task tested, so that line is the less certain of the two.*
+
+The last row borrows the pace of the published record. That record measures something else, and we've said its growth rate is weak evidence, so read the row as a slow case and not as an estimate.
+
+The rows are scenarios, and we can't attach odds to them. A standard 95% prediction interval for December 2027 runs from about 1 minute to 9 hours, which rules out almost nothing. The same fit made in April, before π1, would have predicted 87 seconds for today. The answer was 413. π1 also sits above its own trend line: start from the line instead, and the dates in the top row slip by about three and a half months.
+
+With that said, five things follow if robots stay anywhere near the faster rows.
+
+**Robots get halfway through long jobs years before they get most of the way.** At the five-model pace, the 50% mark passes half an hour in late 2027. That is the length of a real chore: the suite includes a 21-minute job of serving and clearing a dish for two. The 80% mark has been doubling more slowly, about every 6.7 months, and stands at 24 seconds. Two years out it reaches about 5 minutes. It wouldn't pass half an hour until 2030. In between is a robot that gets partway through many unfamiliar chores and still needs someone nearby to finish them.
+
+**For most paid work, the slower line is the one that matters.** The suite doesn't count repetition: folding 100 shirts is scored as folding one. So an hour-long horizon means an hour of work that keeps changing, and much physical work isn't like that. It is a short task done hundreds of times, where what counts is how rarely the robot fails. There π1 still has a way to go. On its fitted curve, even 8-second tasks come out at 87% of steps.
+
+**Fine-tuning stays the way to get dependable work.** Fine-tuned π1 averages 92% on a kitting job that takes the robot about 6 minutes. On unfamiliar tasks of 3 to 6 minutes, its curve gives 52 to 60%. The clocks differ, but the pattern suggests that the first useful robots will be sold one job at a time. What a rising horizon should change is the cost of adding the next job, because the model starts closer to done. We'd expect that to weaken the advantage of owning demonstrations for any single task. That is our inference, and we know of no published number that would test it: how many demonstrations each model generation needs to learn a new job.
+
+**The suite runs out before the trend does.** Its longest task is 32 minutes. In three of our four rows the horizon passes that by the end of 2028, and in the fastest it happens in October 2027. After that the suite can't measure a horizon, only report that it is "more than 32 minutes." A replacement needs tasks that last hours, and those are expensive: at the same number of trials, tasks ten times longer take roughly ten times the robot hours, and this suite already took more than 600 across all its models.
+
+**One more year will tell us a lot.** By December 2027 the rows are already far apart: 45 minutes, 24, 15 or 10. If the next models land near 10 to 15 minutes, π1 was a one-time jump. If they land near 45, the 4.4-month pace has held for another year and is no longer one model's doing.
+
+Our own planning number for the end of 2027 is 25 to 45 minutes at the 50% mark, and only a minute or two at 80%. That is a judgment. It assumes the pace of the last two years survives, and three things could break it: robot data is slow to collect, the longest tasks are also the least familiar ones, and errors add up as tasks grow. π1's authors name three things that multi-hour work will depend on: learning from deployment, better long-term memory, and recovery from mistakes.
+
 ## What to watch
 
-We aren't going to extrapolate either line. Three points can't carry a forecast, and the other ten aren't measuring a robot. Three things would change our minds about how fast this is moving:
+The projections above are conditional, and the next few results will show which row we're in. Three would change our minds about how fast this is moving:
 
 - **An outside group reproduces π1's horizon**, or fails to.
 - **A second lab's robot models are run on the same suite.** That would begin to turn one company's trend into a field's.
@@ -215,14 +275,16 @@ Everything is in this repository:
 
 - `data/manipulation_horizons.csv`: 49 results, each with its source, what its duration measures, and whether the paper's text confirms its rate
 - `data/physical_task_horizons.csv`: the horizons published with π1
+- `data/operator_times.csv`: the measured operator times our estimates are built from
 - `data/per_task_evaluations.csv`: task-by-task results for six multi-task papers
-- `data/analysis_results.json`: the calculated numbers in this post
-- `scripts/`: `rebuild_dataset.py`, `analyze.py`, `plot_horizons.py`, and the shared definitions in `horizon_core.py`
+- `data/analysis_results.json`: the calculated numbers in this post, except the projections
+- `data/projection_results.json`: the numbers in "If the trend holds"
+- `scripts/`: `rebuild_dataset.py`, `analyze.py`, `plot_horizons.py`, `project_horizons.py`, and the shared definitions in `horizon_core.py`
 - `inclusion_criteria.md` and `research_log.md`: the rules, and the record of changes to them
 
-An earlier version of this analysis reported a 15.2-month doubling time and a 12-minute frontier. Six of its eleven frontier points either broke our own rules or were not in human time. The research log lists each one.
+An earlier version of this analysis reported a 15.2-month doubling time and a 12-minute frontier. Six of its eleven frontier points either broke our own rules or used a time limit or undefined duration. The research log lists each one.
 
-If you know of a result we missed, or have measured human times for a task we estimated, please open an issue or a pull request.
+If you know of a result we missed, or have measured operator times for a task we estimated, please open an issue or a pull request.
 
 ---
 

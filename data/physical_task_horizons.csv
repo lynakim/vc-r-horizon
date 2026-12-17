@@ -1,8 +1,10 @@
-model,date,date_source,role,horizon_seconds,throughput_per_hour,source_locator,notes
-π0.5,2025-04-22,arXiv 2504.16054 v1,robot_policy,8,3.3,"pi1 paper, horizon and throughput figures","Sits at the floor: 8 s is also the shortest task length in the suite"
-π0.7,2026-04-16,arXiv 2604.15483 v1,robot_policy,39,9.9,"pi1 paper, horizon and throughput figures",
-π1-dev1,,not stated,development_checkpoint,71,,"pi1 paper, horizon figure","Date not published, so excluded from any trend"
-π1-dev2,,not stated,development_checkpoint,130,,"pi1 paper, horizon figure","Date not published, so excluded from any trend"
-π1,2026-12-16,release date of post,robot_policy,413,30.6,"pi1 paper, horizon and throughput figures",
-GPT-6.2 Astra,,not used,general_llm_baseline,32,4.6,"pi1 paper, horizon and throughput figures","General-purpose model driving the same robot"
-Fable 5.2,,not used,general_llm_baseline,20,2.3,"pi1 paper, horizon and throughput figures","General-purpose model driving the same robot"
+model,date,date_source,role,horizon_seconds,value_source,throughput_per_hour,source_locator,chart_date,chart_horizon_seconds,chart_bar_low,chart_bar_high,chart_horizon_80_seconds,notes
+π0,2024-10-31,arXiv 2410.24164 v1,robot_policy,7.2,read from Fig 7,2.1,"pi1 paper, Fig 7 (scripts/read_pi1_chart.py)",2024-10-29,7.0,3.4,10.4,2.1,"Not printed in the paper. Below the shortest task in the suite (8 s), so it extrapolates"
+π0.5,2025-04-22,arXiv 2504.16054 v1,robot_policy,8.0,printed,3.3,"pi1 paper, horizon and throughput figures",2025-04-22,8.0,4.5,11.4,1.5,Sits at the floor: 8 s is also the shortest task length in the suite
+π0.6,2025-11-17,π0.6 model card,robot_policy,24.5,read from Fig 7,5.5,"pi1 paper, Fig 7 (scripts/read_pi1_chart.py)",2025-10-16,26.0,20.1,33.0,5.0,"Not printed in the paper. 24.5 s in the top-left panel, 26.0 s in the top-right; the left panel matches all seven printed values"
+π0.7,2026-04-16,arXiv 2604.15483 v1,robot_policy,39.0,printed,9.9,"pi1 paper, horizon and throughput figures",2026-04-16,39.0,31.9,47.2,7.0,
+π1-dev1,,not stated,development_checkpoint,71.0,printed,16.3,"pi1 paper, horizon figure and text; throughput read from Fig 7",2026-08-03,71.0,58.3,87.0,9.4,"Unreleased checkpoint, so excluded from any trend. The date is only where the chart plots it"
+π1-dev2,,not stated,development_checkpoint,130.0,printed,20.6,"pi1 paper, horizon figure and text; throughput read from Fig 7",2026-11-05,130.0,94.7,206.8,5.7,"Unreleased checkpoint, so excluded from any trend. The date is only where the chart plots it"
+π1,2026-12-16,release date of post,robot_policy,413.0,printed,30.6,"pi1 paper, horizon and throughput figures",2026-12-16,413.0,309.7,576.9,23.5,
+GPT-6.2 Astra,,not used,general_llm_baseline,32.0,printed,4.6,"pi1 paper, horizon and throughput figures",2026-11-23,32.8,26.0,40.5,3.9,General-purpose model driving the same robot
+Fable 5.2,,not used,general_llm_baseline,20.0,printed,2.3,"pi1 paper, horizon and throughput figures",2026-11-15,18.3,12.4,23.9,3.2,"General-purpose model driving the same robot. Printed as 20 s and 19.9 s in the left panel, but the right panel plots 18.3 s"

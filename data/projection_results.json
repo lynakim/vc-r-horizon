@@ -1,0 +1,102 @@
+{
+  "start": {
+    "model": "π1",
+    "date": "2026-12-16",
+    "horizon_50": 413.0,
+    "horizon_80": 23.5
+  },
+  "record_months": 25.49486652977413,
+  "record_doublings": 5.842001064864495,
+  "at_50": {
+    "all_models": {
+      "doubling_months": 4.4131030308840025,
+      "in_12_months": 2719.589330775526,
+      "in_24_months": 17908.392561908167,
+      "reaches_suite_longest": "2027-10-09",
+      "reaches_1_hour": "2028-02-08"
+    },
+    "without_pi1": {
+      "doubling_months": 6.5976321592361655,
+      "in_12_months": 1457.047627757065,
+      "in_24_months": 5140.406270102882,
+      "reaches_suite_longest": "2028-03-05",
+      "reaches_1_hour": "2028-09-03"
+    },
+    "slow_end_of_fit": {
+      "doubling_months": 10.698870172797914,
+      "in_12_months": 898.6476374860168,
+      "in_24_months": 1955.3694342837762,
+      "reaches_suite_longest": "2028-12-06",
+      "reaches_1_hour": "2029-09-28"
+    },
+    "literature": {
+      "doubling_months": 23.79828146840507,
+      "in_12_months": 585.7885003833836,
+      "in_24_months": 830.8672328847782,
+      "reaches_suite_longest": "2031-05-09",
+      "reaches_1_hour": "2033-02-24"
+    }
+  },
+  "at_80": {
+    "own_pace": {
+      "doubling_months": 6.730217369274841,
+      "in_12_months": 80.87333410539459,
+      "in_24_months": 278.3189859286289,
+      "reaches_suite_longest": "2030-07-09",
+      "reaches_1_hour": "2031-01-11"
+    },
+    "own_pace_without_pi1": {
+      "doubling_months": 8.419233279016241,
+      "in_12_months": 63.114377599942614,
+      "in_24_months": 169.50743233311226,
+      "reaches_suite_longest": "2031-05-31",
+      "reaches_1_hour": "2032-01-19"
+    },
+    "at_the_50_pace": {
+      "doubling_months": 4.4131030308840025,
+      "in_12_months": 154.74660840974542,
+      "in_24_months": 1019.0005452901742,
+      "reaches_suite_longest": "2029-04-17",
+      "reaches_1_hour": "2029-08-17"
+    }
+  },
+  "ratio_50_to_80": {
+    "π0": 3.4285714285714284,
+    "π0.5": 5.333333333333333,
+    "π0.6": 4.9,
+    "π0.7": 5.571428571428571,
+    "π1": 17.574468085106382
+  },
+  "pi1_curve_share_of_steps": {
+    "8 s": 0.8707303827285526,
+    "60 s": 0.7176771228072635,
+    "180 s": 0.5990837011162304,
+    "360 s": 0.5165996982009327,
+    "1920 s": 0.32231378427840984
+  },
+  "start_from_trend_line": {
+    "horizon_50": 237.34003373640022,
+    "delay_months": 3.5268915336614817
+  },
+  "statistical_interval_12_months": {
+    "low": 71.88263820498261,
+    "central": 1560.8602030893037,
+    "high": 33892.53141545257
+  },
+  "backtest": {
+    "fit through π0.6, predicting π0.7": {
+      "low": 0.01137288699990468,
+      "central": 35.000144014903185,
+      "high": 107713.20255571257,
+      "actual": 39.0,
+      "actual_over_central": 1.1142811293403154
+    },
+    "fit through π0.7, predicting π1": {
+      "low": 13.143615005103033,
+      "central": 87.30785081822646,
+      "high": 579.9516199719918,
+      "actual": 413.0,
+      "actual_over_central": 4.730387887566485
+    }
+  }
+}

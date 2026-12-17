@@ -50,6 +50,8 @@ Note the connection to idea #3 (task difficulty framing): the curve-fitting prob
 
 ## 6. Direct human-time baselines for `defended_estimate` rows
 
+*December 2026: our durations are now operator time, so a session like this should time someone driving a robot, not using their hands. The most useful one is RT-1's 15 kitchen requests. The rest of this section is the original May 2026 note.*
+
 23 of 47 main-CSV rows (49%) — including all four lower-frontier anchors (Levine, Dex-Net, QT-Opt, Dactyl Block at 4–10s) — use `human_time_source = defended_estimate`. The dataset has only two genuinely measured human times (HIL-SERL BC baseline 16.1s; ACT/ALOHA slot-battery, paper-reported); most of the `published_baseline` column is episode timeouts used as a loose upper bound on task length, not actual measurements. See research_log Entry 8 for why we chose not to do this before publishing.
 
 **Highest-leverage measurements** (from the Entry 8 discussion):
