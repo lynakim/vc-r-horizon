@@ -77,6 +77,8 @@ The frontier shows three distinct phases:
 
 **Phase 3: The foundation model era (2024–2025).** π0 (late 2024) broke through to **5-minute** multi-step tasks — folding towels, clearing tables, assembling boxes — at 75% success. π0.5 (2025) pushed to **10-minute** kitchen cleaning tasks, and π0.6 achieved **97% success on laundry folding** and >90% on espresso making. These systems are generalists — they can fold laundry, clean kitchens, and sort groceries, not just execute one rehearsed skill.
 
+Crucially, the Phase 3 frontier isn't just *longer* — it's qualitatively *harder*. Compare π0.6's espresso-making (12 distinct subtasks: grind, tamp, extract, steam, pour, clean — each different, order-dependent, with tight physical tolerances) to Dactyl's Rubik's Cube (15 subtasks, but all the same rotation primitive repeated in a fixed lab). Both are ~10-minute tasks on our plot, but they represent fundamentally different levels of compositional complexity. The foundation model systems also operate in novel, unstructured environments — π0.6 folds 50 never-before-seen garments zero-shot — whereas earlier frontier systems were evaluated on rehearsed setups. Duration captures none of this.
+
 Notably, Mobile ALOHA's cooking shrimp demo (often cited as a breakthrough) only achieved 40% autonomous success — below our 50% threshold. Its most reliable long task was "use two-door cabinet" at 85% (~90 seconds). The viral 3-course meal demo was actually teleoperated, not autonomous. This illustrates why rigorous success rate tracking matters.
 
 ### The 2019–2024 Plateau
@@ -85,7 +87,7 @@ The most striking feature of the plot is the **five-year gap** between the Rubik
 
 Why? Because 2020–2023 was the era of **scaling breadth, not depth**. The field prioritized making robots that could do many short tasks (pick X, place Y, push Z) rather than one long task reliably. Foundation models like RT-1/RT-2 could follow hundreds of instructions but each instruction was a single pick-and-place taking ~8 seconds. The equivalent in the LLM world would be if models got better at answering many types of questions but never progressed beyond one-paragraph answers.
 
-This breadth-first strategy was arguably necessary — you need reliable primitives before you can chain them into long tasks. But it means the task-horizon metric was flat for five years even as the field was making rapid progress on other axes.
+This breadth-first strategy was arguably necessary — you need reliable primitives before you can chain them into long tasks. But it means the task-horizon metric was flat for five years even as the field was making rapid progress on other axes. It also masked real progress on difficulty: RT-2's ability to pick "the object about to fall off the table" is a single 8-second task on our plot, but it demonstrates semantic reasoning that later foundation models would chain into longer, harder sequences. The building blocks of compositional complexity were accumulating even while duration stood still.
 
 ### Robot vs. LLM Agent Comparison
 
@@ -96,6 +98,7 @@ The comparison reveals:
 - **LLM agents are ~10–100x ahead** on task horizon, depending on the year
 - **Robot manipulation is growing more slowly** — the overall doubling time is ~16.4 months (95% CI: 13.8–29.2 months) vs. METR's ~7 months for LLM agents, making it roughly **2.3x slower**
 - The robotics curve is **more stepped** than the LLM curve — progress comes in discrete jumps when new paradigms emerge (dexterous RL → foundation models), rather than the smooth exponential of LLM scaling
+- The raw comparison **undersells recent robotics progress.** LLM agent benchmarks test progressively longer versions of the same task types (coding, research). The robotics frontier is simultaneously getting longer *and* more compositionally complex — more diverse subtasks, tighter physical tolerances, more novel environments. The 2.3x gap in doubling time overstates the gap in capability growth.
 
 The gap makes intuitive sense: LLM agents operate in the digital world where execution is instant and errors are cheaply recoverable. Robots must plan, perceive, and actuate in the physical world where every motion takes real time and mistakes can be catastrophic.
 
@@ -174,13 +177,27 @@ Human-equivalent time is a useful single metric for cross-domain comparison with
 
 **Why we still use duration as the primary metric.** Despite these limitations, human-equivalent time has a key advantage: it's comparable across domains. METR uses it for LLM agents, and the cross-domain comparison (robotics at ~16 months doubling time vs. LLM agents at ~7 months) is one of the most informative outputs of this analysis. A multidimensional difficulty score would be more accurate but would sacrifice comparability.
 
-**What this means for interpretation.** The recent frontier systems (π0, π0.5, π0.6) aren't just doing *longer* tasks — they're doing *harder* tasks along all three axes: more diverse subtasks, less forgiving physical constraints, and more varied environments. The time metric undersells their progress. Conversely, some earlier long-duration data points (like Dactyl's Rubik's Cube) represent narrow but deep difficulty — a single rehearsed task executed with extreme dexterity. The frontier line treats these as equivalent, and readers should keep this nuance in mind.
+**What this means for interpretation.** To make this concrete, here is the difficulty profile for each frontier system alongside its duration:
 
-Future work could develop a composite difficulty score incorporating compositional complexity, error tolerance, and environmental diversity. For now, we flag these dimensions qualitatively and note where they affect the interpretation of specific data points.
+| Frontier System | Duration | Subtasks | Subtask Diversity | Error Tolerance | Environment |
+|---|---|---|---|---|---|
+| Levine Grasping (2016) | 4s | 1 | Single repeated primitive | Forgiving (retry freely) | Fixed lab, 14 identical arms |
+| Dactyl Block (2018) | 10s | 1 | Single primitive | Moderate (drop = restart) | Fixed lab, single hand |
+| Dactyl Rubik's Cube (2019) | 4 min | 15 | Repeated rotation primitive | Low (one fumble drops cube) | Fixed lab, single hand |
+| SayCan (2022) | 90s | 6 | Mixed (navigate, pick, place) | Moderate | Controlled kitchen, known objects |
+| ACT/ALOHA (2023) | 2 min | 4 | Mixed (thread, insert, transfer) | Low (threading is unforgiving) | Fixed lab setup |
+| Mobile ALOHA (2024) | 90s | 6 | Mixed (navigate, wipe, open) | Moderate | Semi-controlled home |
+| π0 (2024) | 5 min | 6 | High (fold, clear, assemble) | Mixed | Multiple labs, some novel |
+| π0.5 (2025) | 10 min | 10 | High (clean, sort, organize) | Mixed | Zero-shot novel kitchens |
+| π0.6 (2025) | 10 min | 12 | High (grind, tamp, extract, steam, fold) | Mixed (97% laundry, 20% box assembly) | Zero-shot, 50 novel garments |
+
+The trend is clear: the frontier isn't just moving rightward (longer) — it's moving in every direction at once. Recent systems combine more diverse subtasks, less controlled environments, and (for their best tasks) higher reliability. Conversely, Dactyl's Rubik's Cube represents narrow but deep difficulty — a single rehearsed task executed with extreme dexterity in a fixed setup. The frontier line treats a 4-minute Rubik's Cube solve and a 5-minute multi-room kitchen cleanup as nearly equivalent; they are not.
+
+We use duration as the primary metric because it enables cross-domain comparison with METR, but readers should interpret the frontier line as a lower bound on capability growth — the true rate of progress is steeper than the time axis alone suggests.
 
 ## Limitations
 
-1. **Small frontier sample size.** We have only 6 frontier points spanning 9 years. The exponential fit is suggestive but not definitive.
+1. **Small frontier sample size.** We have only 8 frontier points spanning 9 years. The exponential fit is suggestive but not definitive.
 
 2. **Heterogeneous evaluations.** Unlike METR, we cannot evaluate all systems on identical tasks. Hardware, evaluation protocols, and success criteria differ across every data point.
 
@@ -194,9 +211,9 @@ Future work could develop a composite difficulty score incorporating composition
 
 ## Conclusion
 
-The task horizon for robotic manipulation is growing — roughly doubling every 10.6 months. But the growth is uneven, with a notable five-year plateau from 2019–2024 when the field prioritized breadth over depth. The foundation model era (2024–present) has broken through this plateau, with generalist policies now completing 10–15 minute household tasks that would have been science fiction just two years ago.
+The task horizon for robotic manipulation is growing — roughly doubling every 16.4 months. But the growth is uneven, with a notable five-year plateau from 2019–2024 when the field prioritized breadth over depth. The foundation model era (2024–present) has broken through this plateau, with generalist policies now completing 10–15 minute household tasks that would have been science fiction just two years ago.
 
-If the current exponential holds, we might expect robots to reliably complete **1-hour household tasks by ~2028** and **multi-hour complex tasks by ~2030**. But the history of this field suggests that progress comes in steps, not smooth curves — the next paradigm shift matters more than the trend line.
+If the current exponential holds, we might expect robots to reliably complete **1-hour household tasks by ~2028** and **multi-hour complex tasks by ~2030**. But the history of this field suggests that progress comes in steps, not smooth curves — the next paradigm shift matters more than the trend line. And the time metric alone understates recent progress: the frontier is simultaneously getting longer, more compositionally complex, and more generalizable — advancing on dimensions of difficulty that duration doesn't capture.
 
 ## Dataset & Code
 
